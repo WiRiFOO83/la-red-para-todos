@@ -1,6 +1,6 @@
 .DS_Store
 Thumbs.db
-index.raw.html
-build-static.js
 *.raw.html
+build-static.js
 clean-static-pages.js
+gen-legal.js
