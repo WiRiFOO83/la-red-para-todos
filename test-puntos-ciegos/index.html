@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accede al Test inicial de accesibilidad | La red para todos</title>
+  <meta name="description" content="Descubre qué barreras de accesibilidad podrían estar pasando desapercibidas en tu web y qué aspectos conviene revisar.">
+  <meta property="og:title" content="Accede al Test inicial de accesibilidad | La red para todos">
+  <meta property="og:description" content="Descubre qué barreras de accesibilidad podrían estar pasando desapercibidas en tu web y qué aspectos conviene revisar.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#FBF9F5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <style>
+    /* ---- Test page styles ---- */
+    .pc-test {
+      background: var(--background);
+      padding: 3rem 0 5rem;
+    }
+    .pc-test .wrap {
+      width: 100%;
+      max-width: 52rem;
+      margin-inline: auto;
+      padding-inline: 1.25rem;
+    }
+    @media (min-width: 768px) { .pc-test .wrap { padding-inline: 2rem; } }
+
+    /* Header */
+    .pc-test header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+      margin-bottom: 2.5rem;
+    }
+    .pc-test .kicker {
+      font-family: var(--font-mono);
+      font-size: .75rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--ocre);
+    }
+    .pc-test h1 {
+      margin-top: 1rem;
+      font-size: 2rem;
+      line-height: 1.1;
+    }
+    @media (min-width: 768px) { .pc-test h1 { font-size: 2.5rem; } }
+    .pc-test .lead {
+      margin-top: 1rem;
+      color: var(--foreground);
+      font-size: 1.0625rem;
+    }
+
+    /* Progress */
+    .pc-test .prog {
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .pc-test .bar {
+      flex: 1;
+      height: 6px;
+      background: var(--secondary);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .pc-test .bar span {
+      display: block;
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width .3s ease;
+      width: 0%;
+    }
+    .pc-test output { font-family: var(--font-mono); font-size: .8rem; white-space: nowrap; }
+    .pc-test .help { margin-top: .75rem; font-size: .875rem; color: var(--foreground); }
+
+    /* Questions */
+    .pc-test fieldset {
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      background: var(--card);
+    }
+    .pc-test fieldset.err { border-color: var(--destructive); }
+    .pc-test .qh { display: flex; gap: 1rem; align-items: flex-start; border: none; padding: 0; margin-bottom: 1rem; }
+    .pc-test .num {
+      display: flex; align-items: center; justify-content: center;
+      width: 2.5rem; height: 2.5rem; min-width: 2.5rem;
+      border-radius: 50%; border: 1px solid color-mix(in oklab, var(--primary) 40%, transparent);
+      background: var(--accent); font-family: var(--font-mono); font-size: .8rem; font-weight: 500;
+      color: var(--accent-foreground);
+    }
+    .pc-test .qt { display: block; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ocre); margin-bottom: .3rem; }
+    .pc-test .q { display: block; font-size: 1rem; font-weight: 500; color: var(--heading); line-height: 1.4; }
+    @media (min-width: 768px) { .pc-test .q { font-size: 1.0625rem; } }
+    .pc-test .opts { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .pc-test .opts label {
+      display: flex; align-items: center; gap: .5rem;
+      padding: .6rem 1rem; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: var(--background);
+      cursor: pointer; font-size: .9375rem; transition: border-color .15s, background .15s;
+    }
+    .pc-test .opts label:hover { border-color: var(--primary); }
+    .pc-test .opts input[type=radio] { accent-color: var(--primary); }
+    .pc-test .opts input[type=radio]:checked + span,
+    .pc-test .opts label:has(input:checked) { color: var(--heading); font-weight: 500; }
+    .pc-test .opts label:has(input:checked) { border-color: var(--primary); background: var(--accent); }
+    .pc-test .msg { display: none; margin-top: .5rem; font-size: .875rem; color: var(--destructive); font-weight: 500; }
+    .pc-test fieldset.err .msg { display: block; }
+
+    /* Actions */
+    .pc-test .actions { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+    .pc-test .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      min-height: 2.75rem; padding: .625rem 1.5rem; border-radius: 999px;
+      font-size: .9375rem; font-weight: 500; cursor: pointer; transition: background .15s, color .15s;
+      background: var(--primary); color: var(--primary-foreground); border: none;
+      text-decoration: none;
+    }
+    .pc-test .btn:hover { background: var(--primary-hover); }
+    .pc-test .btn.ghost { background: var(--card); color: var(--heading); border: 1px solid var(--border-strong); }
+    .pc-test .btn.ghost:hover { border-color: var(--primary); color: var(--accent-foreground); }
+
+    /* Result */
+    #result { display: none; margin-top: 3rem; }
+    #result.show { display: block; }
+
+    .pc-test .dist {
+      border: 1px solid var(--border); border-radius: 1.5rem;
+      background: var(--card); padding: 2rem; margin-bottom: 1.5rem;
+    }
+    .pc-test .dist h2 { margin-bottom: 1rem; font-size: 1.5rem; }
+    .pc-test .dist .intro { margin-bottom: 1.5rem; font-size: .9375rem; color: var(--foreground); }
+    .pc-test .dr { margin-bottom: 1.25rem; }
+    .pc-test .dr .t { display: flex; justify-content: space-between; align-items: center; font-size: .875rem; margin-bottom: .4rem; }
+    .pc-test .dr .tr { height: 8px; background: var(--secondary); border-radius: 999px; overflow: hidden; }
+    .pc-test .dr .tr span { display: block; height: 100%; border-radius: 999px; background: var(--primary); }
+    .pc-test .dr-si .tr span { background: oklch(0.6 0.15 150); }
+    .pc-test .dr-no .tr span { background: var(--destructive); }
+    .pc-test .dr-ns .tr span { background: var(--ocre); }
+    .pc-test .dr-na .tr span { background: var(--border-strong); }
+    .pc-test .note { margin-top: 1rem; font-size: .875rem; color: var(--foreground); border-top: 1px solid var(--border); padding-top: 1rem; }
+
+    .pc-test .res {
+      border-radius: 1.5rem; padding: 2rem; margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+    }
+    .pc-test .res-ok { background: oklch(0.97 0.025 150); border-color: oklch(0.75 0.1 150); }
+    .pc-test .res-mid { background: oklch(0.97 0.025 70); border-color: oklch(0.75 0.1 70); }
+    .pc-test .res-hi { background: oklch(0.97 0.02 20); border-color: oklch(0.75 0.1 20); }
+    .pc-test .res-h { display: flex; align-items: center; gap: 1rem; margin-bottom: .75rem; }
+    .pc-test .res-h h2 { font-size: 1.1rem; margin: 0; }
+    .pc-test .badge {
+      display: inline-block; padding: .2rem .75rem; border-radius: 999px;
+      font-family: var(--font-mono); font-size: .7rem; letter-spacing: .08em;
+      text-transform: uppercase; font-weight: 500;
+      background: var(--heading); color: var(--background);
+    }
+
+    .pc-test .cta {
+      border: 1px solid var(--border); border-radius: 1.5rem;
+      background: var(--card); padding: 2rem; margin-bottom: 1.5rem;
+    }
+    .pc-test .cta h2 { font-size: 1.4rem; margin-bottom: .75rem; }
+    .pc-test .cta p { font-size: .9375rem; color: var(--foreground); margin-bottom: 1rem; }
+
+    .pc-test footer {
+      margin-top: 3rem; border-top: 1px solid var(--border);
+      padding-top: 1.5rem; font-size: .875rem; color: var(--foreground);
+    }
+    .pc-test footer p + p { margin-top: .4rem; }
+
+    /* Registration gate */
+    #reg-section {
+      padding: 3rem 0 5rem;
+    }
+    #reg-section .wrap {
+      width: 100%;
+      max-width: 76rem;
+      margin-inline: auto;
+      padding-inline: 1.25rem;
+    }
+    @media (min-width: 768px) { #reg-section .wrap { padding-inline: 2rem; } }
+    #reg-section .grid {
+      display: grid;
+      gap: 2.5rem;
+    }
+    @media (min-width: 1024px) {
+      #reg-section .grid { grid-template-columns: 7fr 5fr; gap: 4rem; }
+    }
+    #reg-section ul { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-direction: column; gap: 1rem; }
+    #reg-section li { display: flex; align-items: flex-start; gap: .75rem; font-size: 1rem; }
+    #reg-section li svg { flex-shrink: 0; margin-top: .15rem; color: var(--primary); }
+    #reg-section .form-col {
+      border-top: 1px solid var(--border); padding-top: 2rem;
+    }
+    @media (min-width: 1024px) {
+      #reg-section .form-col { border-top: none; border-left: 1px solid var(--border); padding-top: 0; padding-left: 2.5rem; }
+    }
+    #reg-section h2 { font-size: 1.5rem; }
+    #reg-section .form-col p { margin-top: .75rem; color: var(--foreground); font-size: .9375rem; }
+    #reg-section .field-group { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+    #reg-section label { display: block; font-size: .875rem; font-weight: 500; color: var(--heading); margin-bottom: .4rem; }
+    #reg-section input[type=email] {
+      width: 100%; padding: .75rem 1rem; border-radius: .75rem;
+      border: 1px solid var(--input); background: var(--background);
+      font-size: 1rem; color: var(--heading);
+      transition: border-color .15s;
+      box-sizing: border-box;
+    }
+    #reg-section input[type=email]:focus { outline: 3px solid var(--ring); outline-offset: 3px; border-color: var(--primary); }
+    #reg-note { margin-top: 3rem; max-width: 40rem; border-top: 1px solid var(--border); padding-top: 1.25rem; font-size: .875rem; color: var(--foreground); }
+  </style>
+</head>
+<body>
+  <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-heading focus:px-5 focus:py-3 focus:text-background">Saltar al contenido</a>
+
+  <header class="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
+    <div class="container-page flex h-20 items-center justify-between gap-4 md:h-24">
+      <a class="flex shrink-0 items-center" href="/">
+        <img src="/assets/logo.webp" alt="La red para todos — inicio" width="80" height="80" class="h-16 w-auto md:h-20">
+      </a>
+      <nav aria-label="Principal" class="hidden lg:block">
+        <ul class="flex items-center gap-1">
+          <li><a class="inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/#paquetes">Paquetes</a></li>
+          <li><a class="inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/#proceso">Proceso</a></li>
+          <li><a class="inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/#metodo">Método</a></li>
+          <li><a class="inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/#preguntas">Preguntas</a></li>
+          <li><a class="inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/blog">Blog</a></li>
+          <li><a class="inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground text-accent-foreground underline underline-offset-8" href="/test-puntos-ciegos" aria-current="page">Test inicial</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-[0.95rem] font-medium cursor-pointer transition-colors bg-primary text-primary-foreground shadow-sm hover:bg-primary-hover min-h-11 px-5 py-2 hidden sm:inline-flex" href="/#contacto">Solicitar auditoría</a>
+        <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-[0.95rem] font-medium cursor-pointer transition-colors text-heading hover:bg-secondary h-11 w-11 lg:hidden" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1" class="outline-none">
+
+    <!-- Registration gate -->
+    <section id="reg-section" aria-labelledby="test-registration-title">
+      <div class="wrap">
+        <div class="grid">
+          <div>
+            <p class="eyebrow">Test inicial · Accesibilidad digital</p>
+            <h1 id="test-registration-title" class="mt-5 text-4xl md:text-5xl">El Test de los 10 Puntos Ciegos Digitales</h1>
+            <p class="mt-6 max-w-xl text-lg">Descubre qué barreras de accesibilidad podrían estar pasando desapercibidas en tu web y qué aspectos conviene revisar.</p>
+            <ul>
+              <li>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>10 preguntas sobre situaciones reales de tu web</span>
+              </li>
+              <li>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Un resultado orientativo sobre tus puntos ciegos</span>
+              </li>
+              <li>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Una primera perspectiva para priorizar tu revisión</span>
+              </li>
+            </ul>
+          </div>
+          <div class="form-col">
+            <h2>Da el primer paso</h2>
+            <p>Introduce tu email para acceder al test y conocer tu resultado al terminar.</p>
+            <form id="reg-form" novalidate>
+              <div class="field-group">
+                <div>
+                  <label for="reg-email">Email <span style="color:var(--primary)" aria-hidden="true">*</span></label>
+                  <input type="email" id="reg-email" name="email" autocomplete="email" required aria-required="true" placeholder="tu@email.es">
+                  <p id="reg-email-error" role="alert" style="display:none;color:var(--destructive);font-size:.875rem;margin-top:.4rem;font-weight:500"></p>
+                </div>
+                <button type="submit" class="btn" style="align-self:flex-start">Acceder al test →</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <p id="reg-note">Este test es una orientación inicial y no sustituye a una auditoría de accesibilidad.</p>
+      </div>
+    </section>
+
+    <!-- Test quiz (hidden until registration) -->
+    <div class="pc-test" id="pc-test" hidden>
+      <div class="wrap">
+        <header>
+          <p class="kicker">Test inicial · Accesibilidad digital</p>
+          <h1 id="test-questions-title" tabindex="-1">El Test de los 10 Puntos Ciegos Digitales</h1>
+          <p class="lead">Responde con honestidad sobre la situación actual de tu web. No hay respuestas correctas o incorrectas, solo el punto de partida real de tu negocio.</p>
+          <div class="prog" aria-hidden="true">
+            <div class="bar"><span id="pb" style="width:0%"></span></div>
+            <output id="pt">0/10</output>
+          </div>
+          <p class="help">Selecciona una opción por pregunta y pulsa «Ver mi resultado».</p>
+        </header>
+
+        <form id="test" novalidate>
+          <div id="qs"></div>
+          <div class="actions">
+            <button type="submit" class="btn">Ver mi resultado →</button>
+          </div>
+        </form>
+
+        <section id="result" tabindex="-1" aria-live="polite"></section>
+
+        <footer>
+          <p>Este test es una orientación inicial y no sustituye a una auditoría de accesibilidad. Solo una revisión manual de tu web confirma su estado real de conformidad.</p>
+          <p><strong>La red para todos</strong> · Consultoría, mentoría y auditoría de accesibilidad web</p>
+        </footer>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="mt-24 border-t border-border bg-secondary">
+    <div class="container-page grid gap-10 py-16 sm:grid-cols-12 sm:gap-6 lg:gap-12">
+      <div class="sm:col-span-12 lg:col-span-5">
+        <img src="/assets/logo.webp" alt="La red para todos" width="80" height="80" class="h-24 w-auto">
+        <p class="mt-6 max-w-sm text-sm">Esta web se ha diseñado siguiendo las pautas WCAG 2.2 AA. Si encuentras alguna barrera, consulta nuestra <a class="link-inline" href="/declaracion-de-accesibilidad">declaración de accesibilidad</a>.</p>
+      </div>
+      <nav aria-labelledby="pie-web" class="min-w-0 sm:col-span-4 lg:col-span-2">
+        <h2 id="pie-web" class="eyebrow">Web</h2>
+        <ul class="mt-4 space-y-1">
+          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/#paquetes">Paquetes</a></li>
+          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/#proceso">Proceso</a></li>
+          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/#metodo">Método</a></li>
+          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/#preguntas">Preguntas</a></li>
+          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/blog">Blog</a></li>
+          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/test-puntos-ciegos" aria-current="page">Test inicial</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="pie-legal" class="min-w-0 sm:col-span-4 lg:col-span-3">
+        <h2 id="pie-legal" class="eyebrow">Legal</h2>
+        <ul class="mt-4 space-y-1">
+          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/aviso-legal">Aviso legal</a></li>
+          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/politica-de-privacidad">Política de privacidad</a></li>
+          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/politica-de-cookies">Política de cookies</a></li>
+          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/declaracion-de-accesibilidad">Declaración de accesibilidad</a></li>
+        </ul>
+      </nav>
+      <div class="min-w-0 sm:col-span-4 lg:col-span-2">
+        <h2 class="eyebrow">Redes</h2>
+        <ul class="mt-4 space-y-1">
+          <li class="flex min-h-11 flex-wrap items-center gap-x-2 text-[0.95rem] text-heading md:min-h-9">LinkedIn<span class="font-mono text-xs text-foreground">(pendiente)</span></li>
+          <li class="flex min-h-11 flex-wrap items-center gap-x-2 text-[0.95rem] text-heading md:min-h-9">Instagram<span class="font-mono text-xs text-foreground">(pendiente)</span></li>
+          <li class="flex min-h-11 flex-wrap items-center gap-x-2 text-[0.95rem] text-heading md:min-h-9">Email<span class="font-mono text-xs text-foreground">(pendiente)</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-border-strong/60">
+      <p class="container-page py-6 text-sm">© 2026 La red para todos. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+  <script>
+    const QUESTIONS = [
+      { t: "Confianza en terceros", q: "¿Sabes con certeza si la agencia o desarrollador que creó tu web aplicó criterios específicos de accesibilidad de forma deliberada?", w: "Dar por hecho que «ya lo harán» es el punto ciego más común. La accesibilidad no llega por defecto: hay que pedirla, verificarla y dejarla por escrito." },
+      { t: "Navegación por teclado", q: "Si intentas navegar por tu web usando solo la tecla Tabulador (sin tocar el ratón), ¿se distingue claramente en qué botón o enlace estás en cada momento?", w: "Si no se ve dónde está el foco, las personas que no usan ratón no pueden saber qué están a punto de activar." },
+      { t: "Imágenes e información", q: "¿Todas las imágenes de tus productos, servicios o banners tienen un texto alternativo escrito para que un lector de pantalla pueda explicar qué muestran?", w: "Sin texto alternativo, una persona ciega se pierde justo la información que más vende: tus productos y tus mensajes." },
+      { t: "Formularios y datos", q: "Cuando un usuario se equivoca al rellenar un formulario de contacto o registro, ¿la web le indica el error mediante texto claro (y no solo cambiando el borde del campo a color rojo)?", w: "Un borde rojo no lo percibe todo el mundo. Si el error no se explica con texto, muchas personas abandonan sin saber qué corregir." },
+      { t: "Contraste de color", q: "¿Tus botones principales de llamada a la acción (CTA) o textos sobre imágenes se pueden leer con total facilidad sobre su fondo, sin forzar la vista?", w: "Un contraste insuficiente afecta a mucha más gente de la que imaginas, y tus botones clave son lo primero que se resiente." },
+      { t: "Pasarela de pago / Checkout (si aplica)", q: "¿Se puede completar una compra o reserva entera en tu sitio web utilizando únicamente el teclado?", w: "Es el momento más crítico del negocio: si el proceso se bloquea con teclado, pierdes la venta de esa persona.", na: true },
+      { t: "Documentos adjuntos", q: "Si tu web ofrece descargas en PDF (catálogos, avisos, menús, tarifas), ¿han sido etiquetados y maquetados para ser accesibles?", w: "Un PDF exportado sin más suele ser ilegible para un lector de pantalla, aunque a simple vista parezca perfecto.", na: true },
+      { t: "Uso de parches automáticos", q: "¿Confías el cumplimiento de accesibilidad de tu web a un plugin, barra o «widget flotante» automático de 20-30 €/mes?", w: "Estas herramientas no corrigen los problemas de fondo del código y no garantizan el cumplimiento. La accesibilidad real se construye y se revisa de forma manual.", inv: true },
+      { t: "Transparencia legal", q: "¿Cuenta tu web con una Declaración Oficial de Accesibilidad actualizada y visible en el pie de página indicando su estado real de conformidad?", w: "Es la prueba visible de que te has tomado el tema en serio, y a menudo la primera que se echa en falta." },
+      { t: "Canal de contacto directo", q: "¿Existe un mecanismo o email claro para que usuarios con discapacidad o limitaciones puedan notificar barreras de acceso en tu web?", w: "Sin un canal para avisarte, las barreras se quedan en silencio y pierdes clientes sin enterarte." }
+    ];
+
+    const OPTIONS   = [["si","Sí"],["no","No"],["ns","No estoy seguro"]];
+    const NA_OPTION = ["na","No aplica"];
+
+    const LEVELS = {
+      ok:  { range: "De 0 a 2 respuestas «No» o «No estoy seguro»", badge: "Buena base",          text: "¡Buen trabajo! Tu web parece tener una buena base en los aspectos evaluados. Aun así, conviene verificar los resultados mediante pruebas manuales y comprobar si necesitas una declaración de accesibilidad conforme a la normativa aplicable." },
+      mid: { range: "De 3 a 5 respuestas «No» o «No estoy seguro»", badge: "Riesgo de barreras",  text: "Tu web podría tener barreras de accesibilidad importantes que hayan pasado desapercibidas para tu agencia o equipo técnico. Es el momento de identificar los problemas, comprobar su impacto y priorizar las mejoras." },
+      hi:  { range: "Más de 5 respuestas «No» o «No estoy seguro»", badge: "Revisión prioritaria", text: "Tus respuestas indican que existen numerosas dudas o posibles barreras de accesibilidad en tu web. Necesitas una evaluación más exhaustiva para conocer su situación real, determinar qué requisitos te resultan aplicables y definir un plan de actuación." }
+    };
+
+    // ---- Render questions ----
+    const qs = document.getElementById("qs");
+    QUESTIONS.forEach((q, i) => {
+      const opts = q.na ? [...OPTIONS, NA_OPTION] : OPTIONS;
+      const fs = document.createElement("fieldset");
+      fs.id = "f" + i;
+      fs.innerHTML = `
+        <legend class="qh">
+          <span class="num" aria-hidden="true">${i + 1}</span>
+          <span><span class="qt">${q.t}</span><span class="q">${q.q}</span></span>
+        </legend>
+        <div class="opts">
+          ${opts.map(([v, label]) => `<label><input type="radio" name="q${i}" value="${v}"> <span>${label}</span></label>`).join("")}
+        </div>
+        <p class="msg" role="alert">Por favor, selecciona una opción para continuar.</p>`;
+      qs.appendChild(fs);
+    });
+
+    // ---- Progress update ----
+    document.getElementById("test").addEventListener("change", () => {
+      const answered = QUESTIONS.filter((_, i) => document.querySelector(`input[name=q${i}]:checked`)).length;
+      document.getElementById("pb").style.width = (answered * 10) + "%";
+      document.getElementById("pt").textContent = answered + "/10";
+    });
+
+    // ---- Scoring ----
+    function score(answers) {
+      const counts = {};
+      let gaps = 0;
+      QUESTIONS.forEach((q, i) => {
+        const a = answers[i];
+        counts[a] = (counts[a] || 0) + 1;
+        if (a !== "na") {
+          if (q.inv ? a === "si" : a === "no" || a === "ns") gaps++;
+        }
+      });
+      const level = gaps <= 2 ? "ok" : gaps <= 5 ? "mid" : "hi";
+      return { counts, gaps, level };
+    }
+
+    // ---- Submit ----
+    document.getElementById("test").addEventListener("submit", e => {
+      e.preventDefault();
+      const answers = QUESTIONS.map((_, i) => {
+        const checked = document.querySelector(`input[name=q${i}]:checked`);
+        return checked ? checked.value : null;
+      });
+
+      // Validation
+      let firstError = null;
+      QUESTIONS.forEach((_, i) => {
+        const fs = document.getElementById("f" + i);
+        if (!answers[i]) {
+          fs.classList.add("err");
+          if (!firstError) firstError = fs;
+        } else {
+          fs.classList.remove("err");
+        }
+      });
+      if (firstError) {
+        firstError.querySelector("input").focus();
+        firstError.scrollIntoView({ block: "center", behavior: "smooth" });
+        return;
+      }
+
+      const { counts, gaps, level } = score(answers);
+      const lv = LEVELS[level];
+      const total = QUESTIONS.length;
+      const hasNa = !!counts.na;
+      const allOpts = hasNa ? [...OPTIONS, NA_OPTION] : OPTIONS;
+
+      const dist = allOpts.map(([v, label]) => {
+        const c = counts[v] || 0;
+        const pct = Math.round(c / total * 100);
+        return `<div class="dr dr-${v}">
+          <div class="t"><span>${label}</span><span>${c} de ${total} (${pct}%)</span></div>
+          <div class="tr" aria-hidden="true"><span style="width:${pct}%"></span></div>
+        </div>`;
+      }).join("");
+
+      const resultEl = document.getElementById("result");
+      resultEl.innerHTML = `
+        <div class="dist">
+          <h2>Tu resultado</h2>
+          <p class="intro">Has completado las ${total} preguntas. Este es el reparto de tus respuestas:</p>
+          ${dist}
+          <p class="note">Puntos ciegos detectados: <strong>${gaps}</strong>. En la pregunta 8, responder «Sí» se considera un punto ciego.</p>
+        </div>
+        <div class="res res-${level}">
+          <div class="res-h"><h2>${lv.range}</h2><span class="badge">${lv.badge}</span></div>
+          <p>${lv.text}</p>
+        </div>
+        <div class="cta">
+          <h2>¿Quieres saber qué ocurre realmente en tu web?</h2>
+          <p>Una auditoría manual revela lo que ningún widget automático detecta y te da un plan claro para corregirlo, convirtiendo el cumplimiento normativo en una ventaja para tu negocio.</p>
+          <a class="btn" href="/#contacto">Quiero una revisión de mi web</a>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn ghost" id="again">Repetir el test</button>
+        </div>`;
+
+      resultEl.classList.add("show");
+      resultEl.focus();
+      resultEl.scrollIntoView({ block: "start", behavior: "smooth" });
+
+      document.getElementById("again").addEventListener("click", () => {
+        document.querySelectorAll("#test input[type=radio]").forEach(r => { r.checked = false; });
+        document.querySelectorAll("#test fieldset").forEach(fs => fs.classList.remove("err"));
+        resultEl.classList.remove("show");
+        resultEl.innerHTML = "";
+        document.getElementById("pb").style.width = "0%";
+        document.getElementById("pt").textContent = "0/10";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // ---- Registration gate ----
+    const regForm = document.getElementById("reg-form");
+    const regSection = document.getElementById("reg-section");
+    const testSection = document.getElementById("pc-test");
+
+    regForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const email = document.getElementById("reg-email").value.trim();
+      const errEl = document.getElementById("reg-email-error");
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errEl.textContent = "Introduce un email válido para acceder al test.";
+        errEl.style.display = "block";
+        document.getElementById("reg-email").setAttribute("aria-invalid", "true");
+        document.getElementById("reg-email").setAttribute("aria-describedby", "reg-email-error");
+        return;
+      }
+      errEl.style.display = "none";
+      regSection.hidden = true;
+      testSection.hidden = false;
+      document.getElementById("test-questions-title").focus();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    });
+  </script>
+</body>
+</html>
