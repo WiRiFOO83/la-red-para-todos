@@ -1,6 +1,8 @@
 const menuButton = document.querySelector('button[aria-controls="menu-movil"]');
 const headerInner = document.querySelector("header > div");
 
+const NAV_LINK = "inline-flex min-h-11 w-full items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground";
+
 if (menuButton && headerInner) {
   menuButton.addEventListener("click", () => {
     let mobileNav = document.getElementById("menu-movil");
@@ -8,21 +10,63 @@ if (menuButton && headerInner) {
       mobileNav = document.createElement("nav");
       mobileNav.id = "menu-movil";
       mobileNav.setAttribute("aria-label", "Principal móvil");
-      mobileNav.className = "border-t border-border bg-background lg:hidden";
+      mobileNav.className = "border-t border-border lg:hidden";
       mobileNav.innerHTML = `
         <ul class="container-page flex flex-col py-3">
-          <li><a class="nav-link w-full" href="/#paquetes">Paquetes</a></li>
-          <li><a class="nav-link w-full" href="/#proceso">Proceso</a></li>
-          <li><a class="nav-link w-full" href="/#metodo">Método</a></li>
-          <li><a class="nav-link w-full" href="/#preguntas">Preguntas</a></li>
-          <li><a class="nav-link w-full" href="/#contacto">Solicitar auditoría</a></li>
+          <li><a class="${NAV_LINK}" href="/#paquetes">Paquetes</a></li>
+          <li><a class="${NAV_LINK}" href="/#proceso">Proceso</a></li>
+          <li><a class="${NAV_LINK}" href="/#metodo">Método</a></li>
+          <li><a class="${NAV_LINK}" href="/#preguntas">Preguntas</a></li>
+          <li><a class="${NAV_LINK}" href="/blog">Blog</a></li>
+          <li><a class="${NAV_LINK}" href="/test-puntos-ciegos">Test inicial</a></li>
+          <li class="pt-3 pb-1 sm:hidden">
+            <a class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-[0.95rem] font-medium text-primary-foreground shadow-sm hover:bg-primary-hover transition-colors min-h-11" href="/#contacto">Solicitar auditoría</a>
+          </li>
         </ul>`;
       headerInner.parentElement.appendChild(mobileNav);
     }
-    const open = mobileNav.hidden;
-    mobileNav.hidden = !open;
-    menuButton.setAttribute("aria-expanded", String(open));
+    const isOpen = mobileNav.hidden === false;
+    mobileNav.hidden = isOpen;
+    menuButton.setAttribute("aria-expanded", String(!isOpen));
+    // Update hamburger / X icon
+    const svgPaths = menuButton.querySelectorAll("path");
+    if (!isOpen) {
+      // Show X icon
+      menuButton.setAttribute("aria-label", "Cerrar menú");
+      if (svgPaths.length >= 3) {
+        svgPaths[0].setAttribute("d", "M18 6 6 18");
+        svgPaths[1].setAttribute("d", "");
+        svgPaths[2].setAttribute("d", "m6 6 12 12");
+      }
+    } else {
+      // Show hamburger icon
+      menuButton.setAttribute("aria-label", "Abrir menú");
+      if (svgPaths.length >= 3) {
+        svgPaths[0].setAttribute("d", "M4 5h16");
+        svgPaths[1].setAttribute("d", "M4 12h16");
+        svgPaths[2].setAttribute("d", "M4 19h16");
+      }
+    }
   });
+
+  // Close menu when any link inside is clicked
+  document.addEventListener("click", (e) => {
+    const mobileNav = document.getElementById("menu-movil");
+    if (!mobileNav || mobileNav.hidden) return;
+    if (mobileNav.contains(e.target)) {
+      mobileNav.hidden = true;
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Abrir menú");
+      const svgPaths = menuButton.querySelectorAll("path");
+      if (svgPaths.length >= 3) {
+        svgPaths[0].setAttribute("d", "M4 5h16");
+        svgPaths[1].setAttribute("d", "M4 12h16");
+        svgPaths[2].setAttribute("d", "M4 19h16");
+      }
+    }
+  });
+
+  // Start closed
   const initialNav = document.getElementById("menu-movil");
   if (initialNav) initialNav.hidden = true;
 }
