@@ -4,10 +4,12 @@ Replica estática y accesible de la web de "La red para todos".
 
 ## Desarrollo local
 
-Abre `index.html` directamente en el navegador o inicia un servidor local:
+Inicia el servidor local incluido:
 
 ```powershell
-python -m http.server 8080
+node server.js
 ```
+
+Después abre `http://127.0.0.1:8080`.
 
 La web no incluye PHP, ni servicios de chatbot, ni scripts externos de analítica.

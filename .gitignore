@@ -2,3 +2,5 @@
 Thumbs.db
 index.raw.html
 build-static.js
+*.raw.html
+clean-static-pages.js
