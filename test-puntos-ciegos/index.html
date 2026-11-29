@@ -18,7 +18,7 @@
   <style>
     /* ---- Test page styles ---- */
     .pc-test {
-      background: var(--background);
+      background: #fbf9f5;
       padding: 3rem 0 5rem;
     }
     .pc-test .wrap {
@@ -29,28 +29,30 @@
     }
     @media (min-width: 768px) { .pc-test .wrap { padding-inline: 2rem; } }
 
-    /* Header */
-    .pc-test header {
-      border-bottom: 1px solid var(--border);
+    /* Header — use div.test-hd, not <header>, to avoid sticky site-header styles */
+    .pc-test .test-hd {
+      border-bottom: 1px solid #e9e7e3;
       padding-bottom: 2rem;
       margin-bottom: 2.5rem;
+      background: transparent;
     }
     .pc-test .kicker {
-      font-family: var(--font-mono);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
       font-size: .75rem;
       letter-spacing: .14em;
       text-transform: uppercase;
-      color: var(--ocre);
+      color: #8a6a1a;
     }
     .pc-test h1 {
       margin-top: 1rem;
       font-size: 2rem;
       line-height: 1.1;
+      color: #1a2a4a;
     }
     @media (min-width: 768px) { .pc-test h1 { font-size: 2.5rem; } }
     .pc-test .lead {
       margin-top: 1rem;
-      color: var(--foreground);
+      color: #475569;
       font-size: 1.0625rem;
     }
 
@@ -64,54 +66,57 @@
     .pc-test .bar {
       flex: 1;
       height: 6px;
-      background: var(--secondary);
+      background: #ece9e3;
       border-radius: 999px;
       overflow: hidden;
     }
     .pc-test .bar span {
       display: block;
       height: 100%;
-      background: var(--primary);
+      background: #b85c38;
       border-radius: 999px;
       transition: width .3s ease;
       width: 0%;
     }
-    .pc-test output { font-family: var(--font-mono); font-size: .8rem; white-space: nowrap; }
-    .pc-test .help { margin-top: .75rem; font-size: .875rem; color: var(--foreground); }
+    .pc-test output { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .8rem; white-space: nowrap; color: #475569; }
+    .pc-test .help { margin-top: .75rem; font-size: .875rem; color: #475569; }
 
     /* Questions */
     .pc-test fieldset {
-      border: 1px solid var(--border);
+      border: 1px solid #e9e7e3;
       border-radius: 1.25rem;
       padding: 1.5rem;
       margin-bottom: 1.25rem;
-      background: var(--card);
+      background: #ffffff;
     }
-    .pc-test fieldset.err { border-color: var(--destructive); }
+    .pc-test fieldset.err { border-color: #c0392b; }
     .pc-test .qh { display: flex; gap: 1rem; align-items: flex-start; border: none; padding: 0; margin-bottom: 1rem; }
     .pc-test .num {
       display: flex; align-items: center; justify-content: center;
       width: 2.5rem; height: 2.5rem; min-width: 2.5rem;
-      border-radius: 50%; border: 1px solid color-mix(in oklab, var(--primary) 40%, transparent);
-      background: var(--accent); font-family: var(--font-mono); font-size: .8rem; font-weight: 500;
-      color: var(--accent-foreground);
+      border-radius: 50%; border: 1px solid rgba(184,92,56,.4);
+      background: #f5ede8; font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: .8rem; font-weight: 500; color: #b85c38;
     }
-    .pc-test .qt { display: block; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ocre); margin-bottom: .3rem; }
-    .pc-test .q { display: block; font-size: 1rem; font-weight: 500; color: var(--heading); line-height: 1.4; }
+    .pc-test .qt { display: block; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: #8a6a1a; margin-bottom: .3rem; }
+    .pc-test .q { display: block; font-size: 1rem; font-weight: 500; color: #1a2a4a; line-height: 1.4; }
     @media (min-width: 768px) { .pc-test .q { font-size: 1.0625rem; } }
-    .pc-test .opts { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .pc-test .opts { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
     .pc-test .opts label {
       display: flex; align-items: center; gap: .5rem;
-      padding: .6rem 1rem; border-radius: 999px;
-      border: 1px solid var(--border-strong); background: var(--background);
-      cursor: pointer; font-size: .9375rem; transition: border-color .15s, background .15s;
+      padding: .6rem 1.1rem; border-radius: 999px;
+      border: 1px solid #c8c5be; background: #fbf9f5;
+      cursor: pointer; font-size: .9375rem; color: #1a2a4a;
+      transition: border-color .15s, background .15s;
     }
-    .pc-test .opts label:hover { border-color: var(--primary); }
-    .pc-test .opts input[type=radio] { accent-color: var(--primary); }
-    .pc-test .opts input[type=radio]:checked + span,
-    .pc-test .opts label:has(input:checked) { color: var(--heading); font-weight: 500; }
-    .pc-test .opts label:has(input:checked) { border-color: var(--primary); background: var(--accent); }
-    .pc-test .msg { display: none; margin-top: .5rem; font-size: .875rem; color: var(--destructive); font-weight: 500; }
+    .pc-test .opts label:hover { border-color: #b85c38; }
+    .pc-test .opts input[type=radio] { accent-color: #b85c38; }
+    .pc-test .opts label:has(input:checked) {
+      border-color: #b85c38;
+      background: #f5ede8;
+      font-weight: 500;
+    }
+    .pc-test .msg { display: none; margin-top: .5rem; font-size: .875rem; color: #c0392b; font-weight: 500; }
     .pc-test fieldset.err .msg { display: block; }
 
     /* Actions */
@@ -120,61 +125,62 @@
       display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
       min-height: 2.75rem; padding: .625rem 1.5rem; border-radius: 999px;
       font-size: .9375rem; font-weight: 500; cursor: pointer; transition: background .15s, color .15s;
-      background: var(--primary); color: var(--primary-foreground); border: none;
+      background: #b85c38; color: #ffffff; border: none;
       text-decoration: none;
     }
-    .pc-test .btn:hover { background: var(--primary-hover); }
-    .pc-test .btn.ghost { background: var(--card); color: var(--heading); border: 1px solid var(--border-strong); }
-    .pc-test .btn.ghost:hover { border-color: var(--primary); color: var(--accent-foreground); }
+    .pc-test .btn:hover { background: #9a4a2c; }
+    .pc-test .btn.ghost { background: #ffffff; color: #1a2a4a; border: 1px solid #c8c5be; }
+    .pc-test .btn.ghost:hover { border-color: #b85c38; color: #9a4a2c; }
 
     /* Result */
     #result { display: none; margin-top: 3rem; }
     #result.show { display: block; }
 
     .pc-test .dist {
-      border: 1px solid var(--border); border-radius: 1.5rem;
-      background: var(--card); padding: 2rem; margin-bottom: 1.5rem;
+      border: 1px solid #e9e7e3; border-radius: 1.5rem;
+      background: #ffffff; padding: 2rem; margin-bottom: 1.5rem;
     }
-    .pc-test .dist h2 { margin-bottom: 1rem; font-size: 1.5rem; }
-    .pc-test .dist .intro { margin-bottom: 1.5rem; font-size: .9375rem; color: var(--foreground); }
+    .pc-test .dist h2 { margin-bottom: 1rem; font-size: 1.5rem; color: #1a2a4a; }
+    .pc-test .dist .intro { margin-bottom: 1.5rem; font-size: .9375rem; color: #475569; }
     .pc-test .dr { margin-bottom: 1.25rem; }
-    .pc-test .dr .t { display: flex; justify-content: space-between; align-items: center; font-size: .875rem; margin-bottom: .4rem; }
-    .pc-test .dr .tr { height: 8px; background: var(--secondary); border-radius: 999px; overflow: hidden; }
-    .pc-test .dr .tr span { display: block; height: 100%; border-radius: 999px; background: var(--primary); }
-    .pc-test .dr-si .tr span { background: oklch(0.6 0.15 150); }
-    .pc-test .dr-no .tr span { background: var(--destructive); }
-    .pc-test .dr-ns .tr span { background: var(--ocre); }
-    .pc-test .dr-na .tr span { background: var(--border-strong); }
-    .pc-test .note { margin-top: 1rem; font-size: .875rem; color: var(--foreground); border-top: 1px solid var(--border); padding-top: 1rem; }
+    .pc-test .dr .t { display: flex; justify-content: space-between; align-items: center; font-size: .875rem; margin-bottom: .4rem; color: #1a2a4a; }
+    .pc-test .dr .tr { height: 8px; background: #ece9e3; border-radius: 999px; overflow: hidden; }
+    .pc-test .dr .tr span { display: block; height: 100%; border-radius: 999px; background: #b85c38; }
+    .pc-test .dr-si .tr span { background: #2d8a4e; }
+    .pc-test .dr-no .tr span { background: #c0392b; }
+    .pc-test .dr-ns .tr span { background: #8a6a1a; }
+    .pc-test .dr-na .tr span { background: #c8c5be; }
+    .pc-test .note { margin-top: 1rem; font-size: .875rem; color: #475569; border-top: 1px solid #e9e7e3; padding-top: 1rem; }
 
     .pc-test .res {
       border-radius: 1.5rem; padding: 2rem; margin-bottom: 1.5rem;
-      border: 1px solid var(--border);
+      border: 1px solid #e9e7e3;
     }
-    .pc-test .res-ok { background: oklch(0.97 0.025 150); border-color: oklch(0.75 0.1 150); }
-    .pc-test .res-mid { background: oklch(0.97 0.025 70); border-color: oklch(0.75 0.1 70); }
-    .pc-test .res-hi { background: oklch(0.97 0.02 20); border-color: oklch(0.75 0.1 20); }
-    .pc-test .res-h { display: flex; align-items: center; gap: 1rem; margin-bottom: .75rem; }
-    .pc-test .res-h h2 { font-size: 1.1rem; margin: 0; }
+    .pc-test .res-ok  { background: #edf7f0; border-color: #9fd4b2; }
+    .pc-test .res-mid { background: #fdf8ed; border-color: #e8c97a; }
+    .pc-test .res-hi  { background: #fdf2f0; border-color: #e8a99a; }
+    .pc-test .res-h { display: flex; align-items: center; gap: 1rem; margin-bottom: .75rem; flex-wrap: wrap; }
+    .pc-test .res-h h2 { font-size: 1.1rem; margin: 0; color: #1a2a4a; }
     .pc-test .badge {
-      display: inline-block; padding: .2rem .75rem; border-radius: 999px;
-      font-family: var(--font-mono); font-size: .7rem; letter-spacing: .08em;
-      text-transform: uppercase; font-weight: 500;
-      background: var(--heading); color: var(--background);
+      display: inline-block; padding: .25rem .8rem; border-radius: 999px;
+      font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .7rem;
+      letter-spacing: .08em; text-transform: uppercase; font-weight: 500;
+      background: #1a2a4a; color: #fbf9f5;
     }
+    .pc-test .res p { font-size: .9375rem; color: #475569; line-height: 1.65; }
 
     .pc-test .cta {
-      border: 1px solid var(--border); border-radius: 1.5rem;
-      background: var(--card); padding: 2rem; margin-bottom: 1.5rem;
+      border: 1px solid #e9e7e3; border-radius: 1.5rem;
+      background: #ffffff; padding: 2rem; margin-bottom: 1.5rem;
     }
-    .pc-test .cta h2 { font-size: 1.4rem; margin-bottom: .75rem; }
-    .pc-test .cta p { font-size: .9375rem; color: var(--foreground); margin-bottom: 1rem; }
+    .pc-test .cta h2 { font-size: 1.4rem; margin-bottom: .75rem; color: #1a2a4a; }
+    .pc-test .cta p { font-size: .9375rem; color: #475569; margin-bottom: 1rem; }
 
-    .pc-test footer {
-      margin-top: 3rem; border-top: 1px solid var(--border);
-      padding-top: 1.5rem; font-size: .875rem; color: var(--foreground);
+    .pc-test .test-footer {
+      margin-top: 3rem; border-top: 1px solid #e9e7e3;
+      padding-top: 1.5rem; font-size: .875rem; color: #475569;
     }
-    .pc-test footer p + p { margin-top: .4rem; }
+    .pc-test .test-footer p + p { margin-top: .4rem; }
 
     /* Registration gate */
     #reg-section {
@@ -292,7 +298,7 @@
     <!-- Test quiz (hidden until registration) -->
     <div class="pc-test" id="pc-test" hidden>
       <div class="wrap">
-        <header>
+        <div class="test-hd">
           <p class="kicker">Test inicial · Accesibilidad digital</p>
           <h1 id="test-questions-title" tabindex="-1">El Test de los 10 Puntos Ciegos Digitales</h1>
           <p class="lead">Responde con honestidad sobre la situación actual de tu web. No hay respuestas correctas o incorrectas, solo el punto de partida real de tu negocio.</p>
@@ -301,7 +307,7 @@
             <output id="pt">0/10</output>
           </div>
           <p class="help">Selecciona una opción por pregunta y pulsa «Ver mi resultado».</p>
-        </header>
+        </div>
 
         <form id="test" novalidate>
           <div id="qs"></div>
@@ -312,10 +318,10 @@
 
         <section id="result" tabindex="-1" aria-live="polite"></section>
 
-        <footer>
+        <div class="test-footer">
           <p>Este test es una orientación inicial y no sustituye a una auditoría de accesibilidad. Solo una revisión manual de tu web confirma su estado real de conformidad.</p>
           <p><strong>La red para todos</strong> · Consultoría, mentoría y auditoría de accesibilidad web</p>
-        </footer>
+        </div>
       </div>
     </div>
 
