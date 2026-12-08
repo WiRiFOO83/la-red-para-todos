@@ -16,14 +16,14 @@ Después abre `http://127.0.0.1:8080`.
 
 ### Requisitos previos
 - Repositorio GitHub: `WiRiFOO83/la-red-para-todos`
-- Subdominio DNS apuntando al servidor: `laredparatodos.sga-itec.com → IP Hetzner`
+- Subdominio DNS apuntando al servidor: `redparatodos.sga-itec.com → IP Hetzner`
 
 ### Pasos en Coolify
 1. **New Resource → Application → GitHub**
 2. Selecciona el repo `WiRiFOO83/la-red-para-todos`, rama `main`
 3. **Build Pack → Dockerfile**
 4. **Port → 80**
-5. **Domain → `laredparatodos.sga-itec.com`** (Coolify gestiona el SSL automáticamente)
+5. **Domain → `redparatodos.sga-itec.com`** (Coolify gestiona el SSL automáticamente)
 6. Deploy
 
 ### Futuras ampliaciones
