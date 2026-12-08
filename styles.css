@@ -23,11 +23,12 @@
   --accent: #EBCEC0;                /* Tinte de terracota para subrayados de resaltado (decorativo) */
   --accent-foreground: #97492C;
   --ocre: #9A5504;                  /* Ocre accesible para etiquetas y números: ≥4,6:1 sobre marfil, blanco y arena (guía: #D97706) */
-  --secondary: #E5E7EB;             /* Arena / Lino suave: pie y fondos secundarios */
-  --muted: #E5E7EB;
-  --border: #E5E7EB;                /* Separadores suaves (decorativos) */
-  --border-strong: #C9CED6;
-  --input: #8690A2;                 /* Borde de campos de formulario: ≥3:1 (WCAG 1.4.11) */
+  --secondary: #EFE8DD;             /* Arena cálida: pie y fondos secundarios. La guía da #E5E7EB, que es un gris frío;
+                                       este tono mantiene la misma luminosidad (mismos contrastes) pero en arena */
+  --muted: #EFE8DD;
+  --border: #E8E1D6;                /* Separadores suaves en arena (decorativos) */
+  --border-strong: #CFC6B8;
+  --input: #857D6E;                 /* Borde de campos en tono cálido: ≥3,8:1 (WCAG 1.4.11) */
   --ring: #1A365D;                  /* Indicador de foco en Pizarra */
   --font-mono: "DM Sans", "Inter", ui-sans-serif, sans-serif;           /* Acentos: DM Sans */
   --default-mono-font-family: "DM Sans", "Inter", ui-sans-serif, sans-serif;
