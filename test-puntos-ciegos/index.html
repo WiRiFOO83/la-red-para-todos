@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#FBF9F5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="/styles.css">
   <link rel="icon" type="image/png" href="/favicon.png">
   <style>
@@ -37,17 +37,17 @@
       background: transparent;
     }
     .pc-test .kicker {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: var(--font-mono);
       font-size: .75rem;
       letter-spacing: .14em;
       text-transform: uppercase;
-      color: #8a6a1a;
+      color: #9A5504;
     }
     .pc-test h1 {
       margin-top: 1rem;
       font-size: 2rem;
       line-height: 1.1;
-      color: #1a2a4a;
+      color: #1A365D;
     }
     @media (min-width: 768px) { .pc-test h1 { font-size: 2.5rem; } }
     .pc-test .lead {
@@ -73,12 +73,12 @@
     .pc-test .bar span {
       display: block;
       height: 100%;
-      background: #b85c38;
+      background: #B35734;
       border-radius: 999px;
       transition: width .3s ease;
       width: 0%;
     }
-    .pc-test output { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .8rem; white-space: nowrap; color: #475569; }
+    .pc-test output { font-family: var(--font-mono); font-size: .8rem; white-space: nowrap; color: #475569; }
     .pc-test .help { margin-top: .75rem; font-size: .875rem; color: #475569; }
 
     /* Questions */
@@ -94,25 +94,25 @@
     .pc-test .num {
       display: flex; align-items: center; justify-content: center;
       width: 2.5rem; height: 2.5rem; min-width: 2.5rem;
-      border-radius: 50%; border: 1px solid rgba(184,92,56,.4);
-      background: #f5ede8; font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: .8rem; font-weight: 500; color: #b85c38;
+      border-radius: 50%; border: 1px solid rgba(179,87,52,.4);
+      background: #f5ede8; font-family: var(--font-mono);
+      font-size: .8rem; font-weight: 500; color: #97492C;
     }
-    .pc-test .qt { display: block; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: #8a6a1a; margin-bottom: .3rem; }
-    .pc-test .q { display: block; font-size: 1rem; font-weight: 500; color: #1a2a4a; line-height: 1.4; }
+    .pc-test .qt { display: block; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: #9A5504; margin-bottom: .3rem; }
+    .pc-test .q { display: block; font-size: 1rem; font-weight: 500; color: #1A365D; line-height: 1.4; }
     @media (min-width: 768px) { .pc-test .q { font-size: 1.0625rem; } }
     .pc-test .opts { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
     .pc-test .opts label {
       display: flex; align-items: center; gap: .5rem;
       padding: .6rem 1.1rem; border-radius: 999px;
       border: 1px solid #c8c5be; background: #fbf9f5;
-      cursor: pointer; font-size: .9375rem; color: #1a2a4a;
+      cursor: pointer; font-size: .9375rem; color: #1A365D;
       transition: border-color .15s, background .15s;
     }
-    .pc-test .opts label:hover { border-color: #b85c38; }
-    .pc-test .opts input[type=radio] { accent-color: #b85c38; }
+    .pc-test .opts label:hover { border-color: #B35734; }
+    .pc-test .opts input[type=radio] { accent-color: #B35734; }
     .pc-test .opts label:has(input:checked) {
-      border-color: #b85c38;
+      border-color: #B35734;
       background: #f5ede8;
       font-weight: 500;
     }
@@ -125,12 +125,12 @@
       display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
       min-height: 2.75rem; padding: .625rem 1.5rem; border-radius: 999px;
       font-size: .9375rem; font-weight: 500; cursor: pointer; transition: background .15s, color .15s;
-      background: #b85c38; color: #ffffff; border: none;
+      background: #B35734; color: #ffffff; border: none;
       text-decoration: none;
     }
-    .pc-test .btn:hover { background: #9a4a2c; }
-    .pc-test .btn.ghost { background: #ffffff; color: #1a2a4a; border: 1px solid #c8c5be; }
-    .pc-test .btn.ghost:hover { border-color: #b85c38; color: #9a4a2c; }
+    .pc-test .btn:hover { background: #97492C; }
+    .pc-test .btn.ghost { background: #ffffff; color: #1A365D; border: 1px solid #c8c5be; }
+    .pc-test .btn.ghost:hover { border-color: #B35734; color: #97492C; }
 
     /* Result */
     #result { display: none; margin-top: 3rem; }
@@ -140,15 +140,15 @@
       border: 1px solid #e9e7e3; border-radius: 1.5rem;
       background: #ffffff; padding: 2rem; margin-bottom: 1.5rem;
     }
-    .pc-test .dist h2 { margin-bottom: 1rem; font-size: 1.5rem; color: #1a2a4a; }
+    .pc-test .dist h2 { margin-bottom: 1rem; font-size: 1.5rem; color: #1A365D; }
     .pc-test .dist .intro { margin-bottom: 1.5rem; font-size: .9375rem; color: #475569; }
     .pc-test .dr { margin-bottom: 1.25rem; }
-    .pc-test .dr .t { display: flex; justify-content: space-between; align-items: center; font-size: .875rem; margin-bottom: .4rem; color: #1a2a4a; }
+    .pc-test .dr .t { display: flex; justify-content: space-between; align-items: center; font-size: .875rem; margin-bottom: .4rem; color: #1A365D; }
     .pc-test .dr .tr { height: 8px; background: #ece9e3; border-radius: 999px; overflow: hidden; }
-    .pc-test .dr .tr span { display: block; height: 100%; border-radius: 999px; background: #b85c38; }
+    .pc-test .dr .tr span { display: block; height: 100%; border-radius: 999px; background: #B35734; }
     .pc-test .dr-si .tr span { background: #2d8a4e; }
     .pc-test .dr-no .tr span { background: #c0392b; }
-    .pc-test .dr-ns .tr span { background: #8a6a1a; }
+    .pc-test .dr-ns .tr span { background: #9A5504; }
     .pc-test .dr-na .tr span { background: #c8c5be; }
     .pc-test .note { margin-top: 1rem; font-size: .875rem; color: #475569; border-top: 1px solid #e9e7e3; padding-top: 1rem; }
 
@@ -160,12 +160,12 @@
     .pc-test .res-mid { background: #fdf8ed; border-color: #e8c97a; }
     .pc-test .res-hi  { background: #fdf2f0; border-color: #e8a99a; }
     .pc-test .res-h { display: flex; align-items: center; gap: 1rem; margin-bottom: .75rem; flex-wrap: wrap; }
-    .pc-test .res-h h2 { font-size: 1.1rem; margin: 0; color: #1a2a4a; }
+    .pc-test .res-h h2 { font-size: 1.1rem; margin: 0; color: #1A365D; }
     .pc-test .badge {
       display: inline-block; padding: .25rem .8rem; border-radius: 999px;
-      font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .7rem;
+      font-family: var(--font-mono); font-size: .7rem;
       letter-spacing: .08em; text-transform: uppercase; font-weight: 500;
-      background: #1a2a4a; color: #fbf9f5;
+      background: #1A365D; color: #fbf9f5;
     }
     .pc-test .res p { font-size: .9375rem; color: #475569; line-height: 1.65; }
 
@@ -173,7 +173,7 @@
       border: 1px solid #e9e7e3; border-radius: 1.5rem;
       background: #ffffff; padding: 2rem; margin-bottom: 1.5rem;
     }
-    .pc-test .cta h2 { font-size: 1.4rem; margin-bottom: .75rem; color: #1a2a4a; }
+    .pc-test .cta h2 { font-size: 1.4rem; margin-bottom: .75rem; color: #1A365D; }
     .pc-test .cta p { font-size: .9375rem; color: #475569; margin-bottom: 1rem; }
 
     .pc-test .test-footer {
@@ -227,29 +227,21 @@
 <body>
   <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-heading focus:px-5 focus:py-3 focus:text-background">Saltar al contenido</a>
 
-  <header class="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
-    <div class="container-page flex h-20 items-center justify-between gap-4 md:h-24">
-      <a class="flex shrink-0 items-center" href="/">
-        <img src="/assets/logo.webp" alt="La red para todos — inicio" width="80" height="80" class="h-16 w-auto md:h-20">
-      </a>
-      <nav aria-label="Principal" class="hidden lg:block">
-        <ul class="flex items-center gap-1">
-          <li><a class="inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/#paquetes">Paquetes</a></li>
-          <li><a class="inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/#proceso">Proceso</a></li>
-          <li><a class="inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/#metodo">Método</a></li>
-          <li><a class="inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/#preguntas">Preguntas</a></li>
-          <li><a class="inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/blog">Blog</a></li>
-          <li><a class="inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground text-accent-foreground underline underline-offset-8" href="/test-puntos-ciegos" aria-current="page">Test inicial</a></li>
-        </ul>
-      </nav>
-      <div class="flex items-center gap-2">
-        <a class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-[0.95rem] font-medium cursor-pointer transition-colors bg-primary text-primary-foreground shadow-sm hover:bg-primary-hover min-h-11 px-5 py-2 hidden sm:inline-flex" href="/#contacto">Solicitar auditoría</a>
-        <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-[0.95rem] font-medium cursor-pointer transition-colors text-heading hover:bg-secondary h-11 w-11 lg:hidden" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
-        </button>
-      </div>
+<header class="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
+  <div class="container-page flex h-20 items-center justify-between gap-4 md:h-24">
+    <a class="flex shrink-0 items-center" href="/"><img src="/assets/logo.webp" alt="La red para todos — inicio" width="1254" height="1254" class="h-16 w-auto md:h-20"></a>
+    <nav aria-label="Principal" class="hidden lg:block">
+      <ul class="flex items-center gap-1"><li><a class="inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/">Inicio</a></li><li><a class="inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/blog">Artículos</a></li><li><a class="inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/test-puntos-ciegos" aria-current="page">Test de accesibilidad</a></li><li><a class="inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/sobre-mi">Sobre mí</a></li></ul>
+    </nav>
+    <div class="flex items-center gap-2">
+      <button type="button" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-[0.95rem] font-medium cursor-pointer transition-colors [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 text-heading hover:bg-secondary h-11 w-11 lg:hidden" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button>
     </div>
-  </header>
+  </div>
+  <!-- Menú móvil propio: script.js lo reutiliza si ya existe en la página -->
+  <nav id="menu-movil" aria-label="Principal móvil" class="border-t border-border lg:hidden" hidden>
+    <ul class="container-page flex flex-col py-3"><li><a class="inline-flex min-h-11 w-full items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/">Inicio</a></li><li><a class="inline-flex min-h-11 w-full items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/blog">Artículos</a></li><li><a class="inline-flex min-h-11 w-full items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/test-puntos-ciegos" aria-current="page">Test de accesibilidad</a></li><li><a class="inline-flex min-h-11 w-full items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/sobre-mi">Sobre mí</a></li></ul>
+  </nav>
+</header>
 
   <main id="contenido" tabindex="-1" class="outline-none">
 
@@ -320,7 +312,7 @@
 
         <div class="test-footer">
           <p>Este test es una orientación inicial y no sustituye a una auditoría de accesibilidad. Solo una revisión manual de tu web confirma su estado real de conformidad.</p>
-          <p><strong>La red para todos</strong> · Consultoría, mentoría y auditoría de accesibilidad web</p>
+          <p><strong>La red para todos</strong> · Blog de accesibilidad web</p>
         </div>
       </div>
     </div>
@@ -328,44 +320,29 @@
   </main>
 
   <footer class="mt-24 border-t border-border bg-secondary">
-    <div class="container-page grid gap-10 py-16 sm:grid-cols-12 sm:gap-6 lg:gap-12">
-      <div class="sm:col-span-12 lg:col-span-5">
-        <img src="/assets/logo.webp" alt="La red para todos" width="80" height="80" class="h-24 w-auto">
-        <p class="mt-6 max-w-sm text-sm">Esta web se ha diseñado siguiendo las pautas WCAG 2.2 AA. Si encuentras alguna barrera, consulta nuestra <a class="link-inline" href="/declaracion-de-accesibilidad">declaración de accesibilidad</a>.</p>
-      </div>
-      <nav aria-labelledby="pie-web" class="min-w-0 sm:col-span-4 lg:col-span-2">
-        <h2 id="pie-web" class="eyebrow">Web</h2>
-        <ul class="mt-4 space-y-1">
-          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/#paquetes">Paquetes</a></li>
-          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/#proceso">Proceso</a></li>
-          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/#metodo">Método</a></li>
-          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/#preguntas">Preguntas</a></li>
-          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/blog">Blog</a></li>
-          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/test-puntos-ciegos" aria-current="page">Test inicial</a></li>
-        </ul>
-      </nav>
-      <nav aria-labelledby="pie-legal" class="min-w-0 sm:col-span-4 lg:col-span-3">
-        <h2 id="pie-legal" class="eyebrow">Legal</h2>
-        <ul class="mt-4 space-y-1">
-          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/aviso-legal">Aviso legal</a></li>
-          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/politica-de-privacidad">Política de privacidad</a></li>
-          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/politica-de-cookies">Política de cookies</a></li>
-          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/declaracion-de-accesibilidad">Declaración de accesibilidad</a></li>
-        </ul>
-      </nav>
-      <div class="min-w-0 sm:col-span-4 lg:col-span-2">
-        <h2 class="eyebrow">Redes</h2>
-        <ul class="mt-4 space-y-1">
-          <li class="flex min-h-11 flex-wrap items-center gap-x-2 text-[0.95rem] text-heading md:min-h-9">LinkedIn<span class="font-mono text-xs text-foreground">(pendiente)</span></li>
-          <li class="flex min-h-11 flex-wrap items-center gap-x-2 text-[0.95rem] text-heading md:min-h-9">Instagram<span class="font-mono text-xs text-foreground">(pendiente)</span></li>
-          <li class="flex min-h-11 flex-wrap items-center gap-x-2 text-[0.95rem] text-heading md:min-h-9">Email<span class="font-mono text-xs text-foreground">(pendiente)</span></li>
-        </ul>
-      </div>
+  <div class="container-page grid gap-10 py-16 sm:grid-cols-12 sm:gap-6 lg:gap-12">
+    <div class="sm:col-span-12 lg:col-span-6">
+      <img src="/assets/logo.webp" alt="La red para todos" width="1254" height="1254" class="h-24 w-auto">
+      <p class="mt-6 max-w-sm text-sm">Blog divulgativo sobre accesibilidad web. Esta web se ha diseñado siguiendo las pautas WCAG 2.2 AA. Si encuentras alguna barrera, consulta nuestra <a class="link-inline" href="/declaracion-de-accesibilidad">declaración de accesibilidad</a>.</p>
     </div>
-    <div class="border-t border-border-strong/60">
-      <p class="container-page py-6 text-sm">© 2026 La red para todos. Todos los derechos reservados.</p>
-    </div>
-  </footer>
+    <nav aria-labelledby="pie-blog" class="home-foot-col">
+      <h2 id="pie-blog" class="eyebrow">Blog</h2>
+      <ul class="mt-4 space-y-1"><li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/">Inicio</a></li><li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/blog">Artículos</a></li><li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/test-puntos-ciegos" aria-current="page">Test de accesibilidad</a></li><li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/sobre-mi">Sobre mí</a></li></ul>
+    </nav>
+    <nav aria-labelledby="pie-legal" class="home-foot-col">
+      <h2 id="pie-legal" class="eyebrow">Legal</h2>
+      <ul class="mt-4 space-y-1">
+        <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/aviso-legal">Aviso legal</a></li>
+        <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/politica-de-privacidad">Política de privacidad</a></li>
+        <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/politica-de-cookies">Política de cookies</a></li>
+        <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/declaracion-de-accesibilidad">Declaración de accesibilidad</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="border-t border-border-strong/60">
+    <p class="container-page py-6 text-sm">© 2026 La red para todos. Todos los derechos reservados.</p>
+  </div>
+</footer>
 
   <script src="/script.js"></script>
   <script>
@@ -484,9 +461,9 @@
           <p>${lv.text}</p>
         </div>
         <div class="cta">
-          <h2>¿Quieres saber qué ocurre realmente en tu web?</h2>
-          <p>Una auditoría manual revela lo que ningún widget automático detecta y te da un plan claro para corregirlo, convirtiendo el cumplimiento normativo en una ventaja para tu negocio.</p>
-          <a class="btn" href="/#contacto">Quiero una revisión de mi web</a>
+          <h2>Sigue aprendiendo</h2>
+          <p>En el blog encontrarás guías y artículos para entender cada uno de estos puntos y empezar a mejorarlos paso a paso.</p>
+          <a class="btn" href="/blog">Leer los artículos del blog</a>
         </div>
         <div class="actions">
           <button type="button" class="btn ghost" id="again">Repetir el test</button>

@@ -4,44 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Declaración de accesibilidad | La red para todos</title>
-  <meta name="description" content="Declaración de accesibilidad de La red para todos, consultoría y auditoría de accesibilidad web.">
+  <meta name="description" content="Declaración de accesibilidad de La red para todos, blog de accesibilidad web.">
   <meta property="og:title" content="Declaración de accesibilidad | La red para todos">
-  <meta property="og:description" content="Declaración de accesibilidad de La red para todos, consultoría y auditoría de accesibilidad web.">
+  <meta property="og:description" content="Declaración de accesibilidad de La red para todos, blog de accesibilidad web.">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#FBF9F5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="/styles.css">
   <link rel="icon" type="image/png" href="/favicon.png">
 </head>
 <body>
   <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-heading focus:px-5 focus:py-3 focus:text-background">Saltar al contenido</a>
 
-  <header class="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
-    <div class="container-page flex h-20 items-center justify-between gap-4 md:h-24">
-      <a class="flex shrink-0 items-center" href="/">
-        <img src="/assets/logo.webp" alt="La red para todos — inicio" width="80" height="80" class="h-16 w-auto md:h-20">
-      </a>
-      <nav aria-label="Principal" class="hidden lg:block">
-        <ul class="flex items-center gap-1">
-          <li><a class="inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/#paquetes">Paquetes</a></li>
-          <li><a class="inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/#proceso">Proceso</a></li>
-          <li><a class="inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/#metodo">Método</a></li>
-          <li><a class="inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/#preguntas">Preguntas</a></li>
-          <li><a class="inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/blog">Blog</a></li>
-          <li><a class="inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/test-puntos-ciegos">Test inicial</a></li>
-        </ul>
-      </nav>
-      <div class="flex items-center gap-2">
-        <a class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-[0.95rem] font-medium cursor-pointer transition-colors bg-primary text-primary-foreground shadow-sm hover:bg-primary-hover min-h-11 px-5 py-2 hidden sm:inline-flex" href="/#contacto">Solicitar auditoría</a>
-        <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-[0.95rem] font-medium cursor-pointer transition-colors text-heading hover:bg-secondary h-11 w-11 lg:hidden" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
-        </button>
-      </div>
+<header class="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
+  <div class="container-page flex h-20 items-center justify-between gap-4 md:h-24">
+    <a class="flex shrink-0 items-center" href="/"><img src="/assets/logo.webp" alt="La red para todos — inicio" width="1254" height="1254" class="h-16 w-auto md:h-20"></a>
+    <nav aria-label="Principal" class="hidden lg:block">
+      <ul class="flex items-center gap-1"><li><a class="inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/">Inicio</a></li><li><a class="inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/blog">Artículos</a></li><li><a class="inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/test-puntos-ciegos">Test de accesibilidad</a></li><li><a class="inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/sobre-mi">Sobre mí</a></li></ul>
+    </nav>
+    <div class="flex items-center gap-2">
+      <button type="button" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-[0.95rem] font-medium cursor-pointer transition-colors [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 text-heading hover:bg-secondary h-11 w-11 lg:hidden" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button>
     </div>
-  </header>
+  </div>
+  <!-- Menú móvil propio: script.js lo reutiliza si ya existe en la página -->
+  <nav id="menu-movil" aria-label="Principal móvil" class="border-t border-border lg:hidden" hidden>
+    <ul class="container-page flex flex-col py-3"><li><a class="inline-flex min-h-11 w-full items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/">Inicio</a></li><li><a class="inline-flex min-h-11 w-full items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/blog">Artículos</a></li><li><a class="inline-flex min-h-11 w-full items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/test-puntos-ciegos">Test de accesibilidad</a></li><li><a class="inline-flex min-h-11 w-full items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground" href="/sobre-mi">Sobre mí</a></li></ul>
+  </nav>
+</header>
 
   <main id="contenido" tabindex="-1" class="outline-none">
     <div class="container-page py-16 md:py-24 max-w-3xl">
@@ -51,44 +43,29 @@
   </main>
 
   <footer class="mt-24 border-t border-border bg-secondary">
-    <div class="container-page grid gap-10 py-16 sm:grid-cols-12 sm:gap-6 lg:gap-12">
-      <div class="sm:col-span-12 lg:col-span-5">
-        <img src="/assets/logo.webp" alt="La red para todos" width="80" height="80" class="h-24 w-auto">
-        <p class="mt-6 max-w-sm text-sm">Esta web se ha diseñado siguiendo las pautas WCAG 2.2 AA. Si encuentras alguna barrera, consulta nuestra <a class="link-inline" href="/declaracion-de-accesibilidad">declaración de accesibilidad</a>.</p>
-      </div>
-      <nav aria-labelledby="pie-web" class="min-w-0 sm:col-span-4 lg:col-span-2">
-        <h2 id="pie-web" class="eyebrow">Web</h2>
-        <ul class="mt-4 space-y-1">
-          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/#paquetes">Paquetes</a></li>
-          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/#proceso">Proceso</a></li>
-          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/#metodo">Método</a></li>
-          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/#preguntas">Preguntas</a></li>
-          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/blog">Blog</a></li>
-          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/test-puntos-ciegos">Test inicial</a></li>
-        </ul>
-      </nav>
-      <nav aria-labelledby="pie-legal" class="min-w-0 sm:col-span-4 lg:col-span-3">
-        <h2 id="pie-legal" class="eyebrow">Legal</h2>
-        <ul class="mt-4 space-y-1">
-          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/aviso-legal">Aviso legal</a></li>
-          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/politica-de-privacidad">Política de privacidad</a></li>
-          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/politica-de-cookies">Política de cookies</a></li>
-          <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/declaracion-de-accesibilidad">Declaración de accesibilidad</a></li>
-        </ul>
-      </nav>
-      <div class="min-w-0 sm:col-span-4 lg:col-span-2">
-        <h2 class="eyebrow">Redes</h2>
-        <ul class="mt-4 space-y-1">
-          <li class="flex min-h-11 flex-wrap items-center gap-x-2 text-[0.95rem] text-heading md:min-h-9">LinkedIn<span class="font-mono text-xs text-foreground">(pendiente)</span></li>
-          <li class="flex min-h-11 flex-wrap items-center gap-x-2 text-[0.95rem] text-heading md:min-h-9">Instagram<span class="font-mono text-xs text-foreground">(pendiente)</span></li>
-          <li class="flex min-h-11 flex-wrap items-center gap-x-2 text-[0.95rem] text-heading md:min-h-9">Email<span class="font-mono text-xs text-foreground">(pendiente)</span></li>
-        </ul>
-      </div>
+  <div class="container-page grid gap-10 py-16 sm:grid-cols-12 sm:gap-6 lg:gap-12">
+    <div class="sm:col-span-12 lg:col-span-6">
+      <img src="/assets/logo.webp" alt="La red para todos" width="1254" height="1254" class="h-24 w-auto">
+      <p class="mt-6 max-w-sm text-sm">Blog divulgativo sobre accesibilidad web. Esta web se ha diseñado siguiendo las pautas WCAG 2.2 AA. Si encuentras alguna barrera, consulta nuestra <a class="link-inline" href="/declaracion-de-accesibilidad">declaración de accesibilidad</a>.</p>
     </div>
-    <div class="border-t border-border-strong/60">
-      <p class="container-page py-6 text-sm">© 2026 La red para todos. Todos los derechos reservados.</p>
-    </div>
-  </footer>
+    <nav aria-labelledby="pie-blog" class="home-foot-col">
+      <h2 id="pie-blog" class="eyebrow">Blog</h2>
+      <ul class="mt-4 space-y-1"><li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/">Inicio</a></li><li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/blog">Artículos</a></li><li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/test-puntos-ciegos">Test de accesibilidad</a></li><li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/sobre-mi">Sobre mí</a></li></ul>
+    </nav>
+    <nav aria-labelledby="pie-legal" class="home-foot-col">
+      <h2 id="pie-legal" class="eyebrow">Legal</h2>
+      <ul class="mt-4 space-y-1">
+        <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/aviso-legal">Aviso legal</a></li>
+        <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/politica-de-privacidad">Política de privacidad</a></li>
+        <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/politica-de-cookies">Política de cookies</a></li>
+        <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/declaracion-de-accesibilidad">Declaración de accesibilidad</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="border-t border-border-strong/60">
+    <p class="container-page py-6 text-sm">© 2026 La red para todos. Todos los derechos reservados.</p>
+  </div>
+</footer>
   <script src="/script.js"></script>
 </body>
 </html>

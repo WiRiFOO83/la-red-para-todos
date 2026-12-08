@@ -13,10 +13,45 @@
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Outfit:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=DM+Sans:wght@400;500;600&amp;family=Outfit:wght@500;600;700&amp;display=swap">
   <link rel="stylesheet" href="/styles.css">
   <link rel="icon" type="image/png" href="/favicon.png">
   <style>
+    /* ===== Guía Visual de marca (byhumans) =====
+       Paleta: Pizarra #1A365D · Marfil #FBF9F5 · Terracota #C25E38 · Ocre #D97706 · Arena #E5E7EB
+       Tipografía (opción 2, Cercanía Didáctica): Outfit (titulares) · Inter (lectura) · DM Sans (acentos)
+       Para cumplir WCAG 2.2 AA, los colores de acento usados en TEXTO o BOTONES se oscurecen ligeramente
+       manteniendo el tono; los colores originales de la guía se reservan para usos decorativos. */
+    :root {
+      --background: #FBF9F5;            /* Marfil / Pergamino (fondo principal) */
+      --foreground: #475569;            /* Texto de lectura: 7,2:1 sobre marfil */
+      --card-foreground: #475569;
+      --muted-foreground: #475569;
+      --heading: #1A365D;               /* Gris Pizarra: 11,5:1 sobre marfil */
+      --secondary-foreground: #1A365D;
+      --card: #FFFFFF;                  /* Blanco solo en tarjetas pequeñas, no en grandes superficies */
+      --primary: #B35734;               /* Terracota accesible: 4,6:1 sobre marfil y con texto blanco (guía: #C25E38) */
+      --primary-hover: #97492C;         /* Terracota oscuro para hover: 6:1 */
+      --primary-foreground: #FFFFFF;
+      --accent: #EBCEC0;                /* Tinte de terracota para subrayados de resaltado (decorativo) */
+      --accent-foreground: #97492C;
+      --ocre: #9A5504;                  /* Ocre accesible para etiquetas y números: ≥4,6:1 sobre marfil, blanco y arena (guía: #D97706) */
+      --secondary: #E5E7EB;             /* Arena / Lino suave: pie y fondos secundarios */
+      --muted: #E5E7EB;
+      --border: #E5E7EB;                /* Separadores suaves (decorativos) */
+      --border-strong: #C9CED6;
+      --input: #8690A2;                 /* Borde de campos de formulario: ≥3:1 (WCAG 1.4.11) */
+      --ring: #1A365D;                  /* Indicador de foco en Pizarra */
+      --font-mono: "DM Sans", "Inter", ui-sans-serif, sans-serif;           /* Acentos: DM Sans */
+      --default-mono-font-family: "DM Sans", "Inter", ui-sans-serif, sans-serif;
+      --font-display: "Outfit", "Inter", ui-sans-serif, sans-serif;         /* Titulares: Outfit */
+      --shadow-soft-value: 0 1px 2px rgb(26 54 93 / .04), 0 12px 32px -16px rgb(26 54 93 / .12);
+    }
+    /* Ocre original de la guía en el punto decorativo de las etiquetas (no es texto) */
+    .eyebrow::before { background: #D97706; }
+    /* Sobre el fondo Arena del pie, los enlaces usan el terracota oscuro (5,2:1) */
+    footer .link-inline { color: var(--primary-hover); }
+
     /* Utilidades que no existen en styles.css (compilado): se definen aquí con los mismos tokens */
     .home-grid-3 { display: grid; gap: 1.5rem; }
     @media (min-width: 48rem) { .home-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -67,7 +102,7 @@
   </section>
 
   <!-- Último artículo -->
-  <section aria-labelledby="ultimo-title" class="border-y border-border bg-card py-20 md:py-28">
+  <section aria-labelledby="ultimo-title" class="border-y border-border py-20 md:py-28">
     <div class="container-page">
       <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
@@ -76,7 +111,7 @@
         </div>
         <a class="inline-flex min-h-11 items-center gap-2 font-medium text-primary hover:text-primary-hover" href="/blog">Ver todos los artículos <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
       </div>
-      <article class="mt-12 grid gap-8 rounded-3xl border border-border bg-background p-6 shadow-soft md:grid-cols-2 md:p-8">
+      <article class="mt-12 grid gap-8 rounded-3xl border border-border bg-card p-6 shadow-soft md:grid-cols-2 md:p-8">
         <figure class="rounded-3xl border border-border bg-secondary p-3 shadow-soft aspect-[4/3]">
           <img src="/assets/blog.webp" alt="" class="h-full w-full rounded-2xl object-cover">
         </figure>
@@ -101,7 +136,7 @@
   </section>
 
   <!-- Empieza por aquí -->
-  <section aria-labelledby="empieza-title" class="border-y border-border bg-card py-20 md:py-28">
+  <section aria-labelledby="empieza-title" class="border-y border-border py-20 md:py-28">
     <div class="container-page">
       <div class="grid gap-6 lg:grid-cols-12 lg:gap-12">
         <div class="lg:col-span-6">
@@ -112,7 +147,7 @@
           <p>Si es la primera vez que te acercas a la accesibilidad web, seguramente te estés haciendo alguna de estas preguntas.</p>
         </div>
       </div>
-      <ul class="mt-14 grid overflow-hidden rounded-3xl border border-border bg-background md:grid-cols-3"><li class="flex flex-col border-border p-8 md:p-10 [&amp;:not(:last-child)]:border-b md:[&amp;:not(:last-child)]:border-b-0 md:[&amp;:not(:last-child)]:border-r"><span class="font-mono text-sm text-ocre" aria-hidden="true">01</span><h3 class="mt-5 text-xl md:text-2xl">¿Me afecta la ley de accesibilidad?</h3><p class="mt-4">Quién está obligado por la Ley 11/2023 y el RD 1112/2018, y por qué muchas pymes y tiendas online lo están sin saberlo.</p><a class="mt-6 inline-flex min-h-11 items-center gap-2 font-medium text-primary hover:text-primary-hover" href="/blog/web-perdiendo-clientes-incumpliendo-ley-accesibilidad">Leer el artículo<span class="sr-only">: ¿Me afecta la ley de accesibilidad?</span> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></li><li class="flex flex-col border-border p-8 md:p-10 [&amp;:not(:last-child)]:border-b md:[&amp;:not(:last-child)]:border-b-0 md:[&amp;:not(:last-child)]:border-r"><span class="font-mono text-sm text-ocre" aria-hidden="true">02</span><h3 class="mt-5 text-xl md:text-2xl">¿Por dónde empiezo a revisar mi web?</h3><p class="mt-4">Diez preguntas sencillas para descubrir los puntos ciegos más habituales, sin conocimientos técnicos.</p><a class="mt-6 inline-flex min-h-11 items-center gap-2 font-medium text-primary hover:text-primary-hover" href="/test-puntos-ciegos">Hacer el test<span class="sr-only">: ¿Por dónde empiezo a revisar mi web?</span> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></li><li class="flex flex-col border-border p-8 md:p-10 [&amp;:not(:last-child)]:border-b md:[&amp;:not(:last-child)]:border-b-0 md:[&amp;:not(:last-child)]:border-r"><span class="font-mono text-sm text-ocre" aria-hidden="true">03</span><h3 class="mt-5 text-xl md:text-2xl">¿Basta con instalar un plugin?</h3><p class="mt-4">Por qué los widgets y barras de accesibilidad automáticas no resuelven las barreras reales del código.</p><p class="mt-6 font-mono text-xs uppercase tracking-[0.14em] text-foreground">Próximamente en Mitos</p></li></ul>
+      <ul class="mt-14 grid overflow-hidden rounded-3xl border border-border bg-card md:grid-cols-3"><li class="flex flex-col border-border p-8 md:p-10 [&amp;:not(:last-child)]:border-b md:[&amp;:not(:last-child)]:border-b-0 md:[&amp;:not(:last-child)]:border-r"><span class="font-mono text-sm text-ocre" aria-hidden="true">01</span><h3 class="mt-5 text-xl md:text-2xl">¿Me afecta la ley de accesibilidad?</h3><p class="mt-4">Quién está obligado por la Ley 11/2023 y el RD 1112/2018, y por qué muchas pymes y tiendas online lo están sin saberlo.</p><a class="mt-6 inline-flex min-h-11 items-center gap-2 font-medium text-primary hover:text-primary-hover" href="/blog/web-perdiendo-clientes-incumpliendo-ley-accesibilidad">Leer el artículo<span class="sr-only">: ¿Me afecta la ley de accesibilidad?</span> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></li><li class="flex flex-col border-border p-8 md:p-10 [&amp;:not(:last-child)]:border-b md:[&amp;:not(:last-child)]:border-b-0 md:[&amp;:not(:last-child)]:border-r"><span class="font-mono text-sm text-ocre" aria-hidden="true">02</span><h3 class="mt-5 text-xl md:text-2xl">¿Por dónde empiezo a revisar mi web?</h3><p class="mt-4">Diez preguntas sencillas para descubrir los puntos ciegos más habituales, sin conocimientos técnicos.</p><a class="mt-6 inline-flex min-h-11 items-center gap-2 font-medium text-primary hover:text-primary-hover" href="/test-puntos-ciegos">Hacer el test<span class="sr-only">: ¿Por dónde empiezo a revisar mi web?</span> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></li><li class="flex flex-col border-border p-8 md:p-10 [&amp;:not(:last-child)]:border-b md:[&amp;:not(:last-child)]:border-b-0 md:[&amp;:not(:last-child)]:border-r"><span class="font-mono text-sm text-ocre" aria-hidden="true">03</span><h3 class="mt-5 text-xl md:text-2xl">¿Basta con instalar un plugin?</h3><p class="mt-4">Por qué los widgets y barras de accesibilidad automáticas no resuelven las barreras reales del código.</p><p class="mt-6 font-mono text-xs uppercase tracking-[0.14em] text-foreground">Próximamente en Mitos</p></li></ul>
     </div>
   </section>
 
@@ -134,7 +169,7 @@
   </section>
 
   <!-- Sobre el blog -->
-  <section aria-labelledby="sobre-title" class="border-y border-border bg-card py-20 md:py-28">
+  <section aria-labelledby="sobre-title" class="border-y border-border py-20 md:py-28">
     <div class="container-page grid gap-10 lg:grid-cols-12">
       <div class="lg:col-span-5">
         <p class="eyebrow">Sobre el blog</p>
@@ -159,17 +194,21 @@
           <p class="mt-4 text-lg">Novedades sobre la Ley 11/2023, guías prácticas y los nuevos artículos del blog. Sin spam y con baja en un clic.</p>
         </div>
         <div class="lg:col-span-6">
-          <!-- Pendiente: conectar con un servicio de newsletter (ahora no envía datos) -->
-          <form novalidate aria-label="Suscripción a la newsletter">
+          <!-- Pendiente: conectar con un servicio de newsletter. Mientras tanto, el formulario valida los datos pero NO los envía ni los guarda. -->
+          <form id="newsletter-form" aria-label="Suscripción a la newsletter">
+            <p class="mb-4 text-sm">Los campos marcados con <span class="text-primary">*</span> son obligatorios.</p>
             <label for="newsletter-email" class="mb-2 block text-sm font-medium text-heading">Tu email<span class="text-primary" aria-hidden="true"> *</span></label>
             <div class="flex flex-col gap-3 sm:flex-row">
               <input id="newsletter-email" type="email" autocomplete="email" required aria-required="true" class="min-h-12 w-full flex-1 rounded-full border border-input bg-background px-5 text-base text-heading transition-colors hover:border-foreground/60 aria-[invalid=true]:border-destructive" name="email">
               <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium cursor-pointer transition-colors [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-primary text-primary-foreground shadow-sm hover:bg-primary-hover min-h-12 px-6 text-base shrink-0" type="submit">Suscribirme <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
             </div>
+            <p id="newsletter-email-error" class="newsletter-error mt-2 text-sm font-medium text-destructive" hidden></p>
             <div class="mt-5 flex items-start gap-3">
               <input id="newsletter-consent" type="checkbox" required aria-required="true" class="mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-primary" name="consent">
               <label for="newsletter-consent" class="cursor-pointer text-sm">He leído y acepto la <a class="link-inline" href="/politica-de-privacidad">política de privacidad</a><span class="text-primary" aria-hidden="true"> *</span></label>
             </div>
+            <p id="newsletter-consent-error" class="newsletter-error mt-2 text-sm font-medium text-destructive" hidden></p>
+            <p id="newsletter-status" role="status" class="mt-5 text-sm font-medium text-heading"></p>
           </form>
         </div>
       </div>
@@ -204,5 +243,68 @@
 </footer>
 
 <script src="/script.js"></script>
+<script>
+  /* Validación accesible de la newsletter (WCAG 3.3.1, 3.3.3 y 4.1.3).
+     Aún no hay servicio de newsletter conectado: el formulario NO envía ni guarda ningún dato. */
+  (function () {
+    var form = document.getElementById("newsletter-form");
+    if (!form) return;
+    form.noValidate = true; // con JavaScript, usamos mensajes propios en lugar de los del navegador
+    var email = document.getElementById("newsletter-email");
+    var consent = document.getElementById("newsletter-consent");
+    var status = document.getElementById("newsletter-status");
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    function setError(field, errorId, message) {
+      var error = document.getElementById(errorId);
+      if (message) {
+        error.textContent = message;
+        error.hidden = false;
+        field.setAttribute("aria-invalid", "true");
+        field.setAttribute("aria-describedby", errorId);
+      } else {
+        error.textContent = "";
+        error.hidden = true;
+        field.removeAttribute("aria-invalid");
+        field.removeAttribute("aria-describedby");
+      }
+    }
+
+    function checkEmail() {
+      var value = email.value.trim();
+      if (!value) return "Escribe tu email para suscribirte.";
+      if (!EMAIL_RE.test(value)) return "El email no parece válido. Revisa que tenga el formato nombre@dominio.es.";
+      return "";
+    }
+
+    function checkConsent() {
+      return consent.checked ? "" : "Para suscribirte tienes que aceptar la política de privacidad.";
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      status.textContent = "";
+      var emailError = checkEmail();
+      var consentError = checkConsent();
+      setError(email, "newsletter-email-error", emailError);
+      setError(consent, "newsletter-consent-error", consentError);
+
+      if (emailError || consentError) {
+        // Lleva el foco al primer campo con error; el lector de pantalla lee el mensaje asociado
+        (emailError ? email : consent).focus();
+        return;
+      }
+      status.textContent = "¡Gracias! La newsletter estará disponible muy pronto. Por ahora no hemos guardado tu email.";
+    });
+
+    // Al corregir un campo, el mensaje de error desaparece
+    email.addEventListener("input", function () {
+      if (email.getAttribute("aria-invalid") === "true" && !checkEmail()) setError(email, "newsletter-email-error", "");
+    });
+    consent.addEventListener("change", function () {
+      if (consent.checked) setError(consent, "newsletter-consent-error", "");
+    });
+  })();
+</script>
 </body>
 </html>
