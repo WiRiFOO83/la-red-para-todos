@@ -29,7 +29,7 @@
     guiOptions: {
       consentModal: {
         layout: "box",
-        position: "bottom left",
+        position: "bottom right",
         equalWeightButtons: true, // «Aceptar» y «Rechazar» con el mismo peso (guía de la AEPD)
         flipButtons: false
       },

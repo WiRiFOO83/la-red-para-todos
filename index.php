@@ -30,7 +30,7 @@ try {
 <link rel="stylesheet" href="/assets/vendor/cookieconsent/cookieconsent.css?v=3.3.1">
 <link rel="stylesheet" href="/assets/cookies.css?v=20261210-1">
 <script defer src="/assets/vendor/cookieconsent/cookieconsent.umd.js?v=3.3.1"></script>
-<script defer src="/assets/cookies.js?v=20261210-1"></script>
+<script defer src="/assets/cookies.js?v=20261210-2"></script>
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>La red para todos | Blog de accesibilidad web</title>
