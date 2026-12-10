@@ -14,9 +14,7 @@ function admin_header(string $title, string $active = ''): void
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title><?= e($title) ?> · Admin · La red para todos</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=DM+Sans:wght@400;500;600&amp;family=Outfit:wght@500;600;700&amp;display=swap">
+  <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous"><link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261210-1">
   <link rel="stylesheet" href="/styles.css?v=20261208-2">
   <link rel="stylesheet" href="/admin/admin.css?v=20261210-4">
   <link rel="icon" type="image/png" href="/favicon.png">

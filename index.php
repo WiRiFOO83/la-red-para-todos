@@ -44,9 +44,7 @@ try {
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="La red para todos | Blog de accesibilidad web">
   <meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/lovp_1enm8b9se69svr75h87wr0er6p/2044ec22bdce0bc6ef4a4c18564deb4a_1795806310897.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=DM+Sans:wght@400;500;600&amp;family=Outfit:wght@500;600;700&amp;display=swap">
+  <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous"><link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261210-1">
   <link rel="stylesheet" href="/styles.css?v=20261208-2">
   <link rel="icon" type="image/png" href="/favicon.png">
 </head>

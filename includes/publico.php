@@ -138,8 +138,7 @@ function publico_cabecera(array $meta, string $actual = ''): void
     ?><!DOCTYPE html><html lang="es" data-theme="light"><head><meta charset="utf-8"/>
 <?= ETIQUETA_GTM ?>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=DM+Sans:wght@400;500;600&amp;family=Outfit:wght@500;600;700&amp;display=swap"/>
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous"><link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261210-1">
 <link rel="stylesheet" href="/styles.css?v=<?= ASSETS_V ?>"/>
 <title><?= e($titulo) ?></title>
 <meta name="theme-color" content="#FBF9F5"/>
