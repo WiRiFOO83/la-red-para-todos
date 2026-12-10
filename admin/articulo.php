@@ -62,7 +62,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             throw $ex;
         }
 
-        flash('Artículo «' . $articulo['titulo'] . '» guardado.');
+        // Deja claro si el artículo se ve ya en la web o no
+        if ($articulo['estado'] !== 'publicado') {
+            flash('Artículo «' . $articulo['titulo'] . '» guardado como borrador: no aparece en la web hasta que cambies el estado a «Publicado».', 'aviso');
+        } elseif (strtotime($articulo['fecha']) > time()) {
+            flash('Artículo «' . $articulo['titulo'] . '» programado: aparecerá en la web el ' . date('d/m/Y \a \l\a\s H:i', strtotime($articulo['fecha'])) . '.', 'aviso');
+        } else {
+            flash('Artículo «' . $articulo['titulo'] . '» guardado y publicado en la web.');
+        }
         redirect('/admin/articulo.php?id=' . $id);
     }
 }

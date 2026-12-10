@@ -84,7 +84,15 @@ admin_header('Artículos', 'articulos');
           <td><?= $a['tags'] ? e($a['tags']) : '<span class="a-muted">—</span>' ?></td>
           <td><?= e($a['autor']) ?></td>
           <td><time datetime="<?= e(date('c', strtotime($a['fecha']))) ?>"><?= e(date('d/m/Y', strtotime($a['fecha']))) ?></time></td>
-          <td><span class="a-badge a-badge--<?= e($a['estado']) ?>"><?= $a['estado'] === 'publicado' ? 'Publicado' : 'Borrador' ?></span></td>
+          <td>
+            <?php if ($a['estado'] !== 'publicado'): ?>
+              <span class="a-badge a-badge--borrador">Borrador</span><br><span class="a-muted">No se ve en la web</span>
+            <?php elseif (strtotime($a['fecha']) > time()): ?>
+              <span class="a-badge a-badge--programado">Programado</span><br><span class="a-muted">Se verá el <?= e(date('d/m/Y H:i', strtotime($a['fecha']))) ?></span>
+            <?php else: ?>
+              <span class="a-badge a-badge--publicado">Publicado</span>
+            <?php endif; ?>
+          </td>
           <td>
             <div class="a-actions">
               <a class="a-btn a-btn--ghost a-btn--sm" href="/admin/articulo.php?id=<?= (int) $a['id'] ?>">Editar<span class="sr-only"> «<?= e($a['titulo']) ?>»</span></a>

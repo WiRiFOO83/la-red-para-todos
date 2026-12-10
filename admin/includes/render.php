@@ -1,7 +1,7 @@
 <?php
 /*
- * Convierte un artículo (bloques JSON) en el mismo HTML que usa el artículo estático
- * /blog/web-perdiendo-clientes-incumpliendo-ley-accesibilidad/: mismas clases de styles.css.
+ * Convierte un artículo (bloques JSON) en el mismo HTML que tenía el primer artículo,
+ * cuando el blog era estático: mismas clases de styles.css.
  * Las piezas que no existían en la web estática (imagen en el cuerpo, cita, lista con viñetas)
  * se estilan en /blog.css.
  *

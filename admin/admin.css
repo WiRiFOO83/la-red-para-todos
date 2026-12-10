@@ -188,3 +188,8 @@ button.a-chip[aria-pressed="true"] { background: var(--a-heading); border-color:
 }
 .a-savebar__estado { margin: 0 auto 0 0; font-size: .9rem; font-weight: 600; color: var(--a-primary-hover); }
 .a-savebar__estado:empty { display: none; }
+
+/* Avisos de estado del artículo */
+.a-alert--aviso { background: #FDF3E3; border-color: #E9C98F; color: #7A4300; }
+.a-badge--programado { background: #FDF3E3; color: #7A4300; }
+.a-table .a-muted { font-size: .8rem; }

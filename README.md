@@ -43,7 +43,6 @@ Las credenciales **no** se suben al repositorio (es público). Para tenerlas a m
 - CRUD de artículos, categorías y tags (los tags se escriben a mano, separados por comas).
 - Esquema de la base de datos: [`sql/schema.sql`](sql/schema.sql). Ejecútalo una vez en el MySQL de Coolify.
   Si ya tenías la primera versión, ejecuta solo [`sql/001-campos-visuales.sql`](sql/001-campos-visuales.sql).
-  [`sql/002-importar-articulo-estatico.sql`](sql/002-importar-articulo-estatico.sql) importa el artículo que era estático.
 - El contenido de cada artículo se guarda como bloques (JSON) y se convierte en HTML con
   `admin/includes/render.php`, usando las mismas clases que los artículos estáticos. Las piezas nuevas
   (imágenes en el cuerpo, citas, listas con viñetas) se estilan en `blog.css`.
@@ -53,8 +52,8 @@ Las credenciales **no** se suben al repositorio (es público). Para tenerlas a m
 ## Blog dinámico
 - `/blog` (`blog/index.php`): artículos publicados, del más reciente al más antiguo, 10 por página,
   con filtro por categoría (`?categoria=`) y búsqueda (`?q=`).
-- `/blog/{slug}` (`blog/articulo.php`, vía rewrite de nginx). Si el slug no está en la base de datos
-  pero existe `blog/{slug}/index.html`, se sirve esa versión estática.
+- `/blog/{slug}` (`blog/articulo.php`, vía rewrite de nginx). Las URLs antiguas se redirigen (301)
+  con la lista `REDIRECCIONES` de ese mismo fichero.
 - Portada (`index.php`): el bloque «Último artículo» sale de la base de datos; el resto es estático.
 - Solo se muestran los artículos en estado «publicado» con fecha ya alcanzada: una fecha futura los programa.
 - Plantilla común (cabecera, pie, metadatos, tarjetas): `includes/publico.php`.

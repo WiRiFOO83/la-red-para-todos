@@ -2,13 +2,19 @@
 /*
  * /blog/{slug} · Página de un artículo publicado.
  * nginx reescribe /blog/mi-articulo → /blog/articulo.php?slug=mi-articulo
- *
- * Si el artículo no está en la base de datos pero existe su versión estática antigua
- * (blog/{slug}/index.html), se sirve esa: así ninguna URL se rompe mientras se migran.
  */
 declare(strict_types=1);
 
 require __DIR__ . '/../includes/publico.php';
+
+/*
+ * URLs antiguas → slug actual (redirección 301). Solo se usan si el slug antiguo
+ * no existe en la base de datos, así que no hay bucles aunque se recupere un slug.
+ */
+const REDIRECCIONES = [
+    // Artículo que era estático antes del blog dinámico
+    'web-perdiendo-clientes-incumpliendo-ley-accesibilidad' => 'esta-tu-web-perdiendo-clientes-e-incumpliendo-la-ley-de-accesibilidad-sin-que-nadie-te-lo-haya-dicho',
+];
 
 $slug = (string) ($_GET['slug'] ?? '');
 if (!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $slug)) {
@@ -18,13 +24,17 @@ if (!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $slug)) {
 $a = articulo_publicado($slug);
 
 if (!$a) {
-    $estatica = __DIR__ . '/' . $slug . '/index.html';
-    if (is_file($estatica)) {
-        header('Content-Type: text/html; charset=utf-8');
-        readfile($estatica);
+    if (isset(REDIRECCIONES[$slug])) {
+        header('Location: ' . url_articulo(REDIRECCIONES[$slug]), true, 301);
         exit;
     }
     publico_error(404);
+}
+
+// /blog/mi-articulo/ → /blog/mi-articulo (una sola URL por artículo)
+if (str_ends_with(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?: '', '/')) {
+    header('Location: ' . url_articulo($a['slug']), true, 301);
+    exit;
 }
 
 $bloques = bloques_desde_contenido($a['contenido']);
