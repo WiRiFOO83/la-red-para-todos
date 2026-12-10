@@ -33,7 +33,7 @@ $titulo = $a['titulo'] !== '' ? $a['titulo'] : 'Artículo sin título';
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=DM+Sans:wght@400;500;600&amp;family=Outfit:wght@500;600;700&amp;display=swap">
   <link rel="stylesheet" href="/styles.css?v=20261208-2">
   <link rel="stylesheet" href="/blog.css?v=20261210-1">
-  <link rel="stylesheet" href="/admin/admin.css?v=20261210-2">
+  <link rel="stylesheet" href="/admin/admin.css?v=20261210-3">
   <link rel="icon" type="image/png" href="/favicon.png">
 </head>
 <body class="admin">

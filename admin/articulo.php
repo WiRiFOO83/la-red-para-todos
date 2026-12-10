@@ -125,11 +125,12 @@ admin_header($id ? 'Editar artículo' : 'Nuevo artículo', 'articulos');
         </div>
       </div>
 
-      <section id="editor-bloques" class="a-card ed" tabindex="-1" data-campo="contenido" aria-labelledby="ed-titulo">
+      <section id="editor-bloques" class="a-card ed" tabindex="-1" data-campo="contenido-json" aria-labelledby="ed-titulo">
         <h2 id="ed-titulo">Contenido</h2>
         <p class="a-hint">Construye el artículo por bloques. Se publicarán con el mismo estilo que el resto del blog: usa <strong>Vista previa</strong> para comprobarlo.</p>
         <?= err_msg($errores, 'contenido') ?>
-        <textarea name="contenido" id="contenido" hidden><?= e($bloquesJson) ?></textarea>
+        <!-- Ojo: no usar id="contenido", ya lo lleva el <main> de la plantilla -->
+        <textarea name="contenido" id="contenido-json" hidden><?= e($bloquesJson) ?></textarea>
         <noscript><p class="a-error">El editor necesita JavaScript activado.</p></noscript>
 
         <p class="ed-vacio" data-ed-vacio hidden>El artículo aún no tiene contenido. Empieza añadiendo una entradilla o un párrafo.</p>
@@ -179,10 +180,6 @@ admin_header($id ? 'Editar artículo' : 'Nuevo artículo', 'articulos');
           <label for="slug">Slug (URL)</label>
           <input class="a-input" id="slug" name="slug" type="text" maxlength="255" value="<?= e($articulo['slug']) ?>" aria-describedby="slug-hint">
           <p class="a-hint" id="slug-hint">Déjalo vacío para generarlo a partir del título.</p>
-        </div>
-        <div class="a-actions a-actions--col">
-          <button type="submit" class="a-btn"><?= $id ? 'Guardar cambios' : 'Crear artículo' ?></button>
-          <button type="submit" class="a-btn a-btn--ghost" formaction="/admin/vista-previa.php" formtarget="_blank">Vista previa<span class="sr-only"> (abre en pestaña nueva, no guarda)</span></button>
         </div>
       </div>
 
@@ -267,6 +264,15 @@ admin_header($id ? 'Editar artículo' : 'Nuevo artículo', 'articulos');
       </div>
     </div>
   </div>
+
+  <!-- Barra fija: siempre visible al final de la pantalla -->
+  <div class="a-savebar">
+    <p class="a-savebar__estado" data-estado-cambios role="status"></p>
+    <div class="a-actions">
+      <button type="submit" class="a-btn" data-guardar><?= $id ? 'Guardar cambios' : 'Crear artículo' ?></button>
+      <button type="submit" class="a-btn a-btn--ghost" formaction="/admin/vista-previa.php" formtarget="_blank" data-vista-previa>Vista previa<span class="sr-only"> (abre en pestaña nueva, no guarda)</span></button>
+    </div>
+  </div>
 </form>
 
 <?php if ($id): ?>
@@ -281,5 +287,5 @@ admin_header($id ? 'Editar artículo' : 'Nuevo artículo', 'articulos');
 <?php endif; ?>
 
 <script src="/admin/admin.js?v=20261210-2"></script>
-<script src="/admin/editor.js?v=20261210-1"></script>
+<script src="/admin/editor.js?v=20261210-2"></script>
 <?php admin_footer();

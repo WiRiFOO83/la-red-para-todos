@@ -177,3 +177,14 @@ button.a-chip[aria-pressed="true"] { background: var(--a-heading); border-color:
 .vp-banner { position: sticky; top: 0; z-index: 50; background: var(--a-heading); color: #fff; padding: .875rem 0; font-size: .95rem; }
 .vp-banner p { margin: 0; }
 .vp-banner ul { margin: .375rem 0 0; padding-left: 1.25rem; list-style: disc; }
+
+/* Barra fija para guardar el artículo */
+.a-savebar {
+  position: sticky; bottom: 0; z-index: 30;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .75rem 1.5rem;
+  margin-top: 1.5rem; padding: .875rem 1.25rem;
+  background: var(--a-card); border: 1px solid var(--a-border-strong); border-radius: 1rem 1rem 0 0;
+  box-shadow: 0 -8px 24px -12px rgb(26 54 93 / .25);
+}
+.a-savebar__estado { margin: 0 auto 0 0; font-size: .9rem; font-weight: 600; color: var(--a-primary-hover); }
+.a-savebar__estado:empty { display: none; }

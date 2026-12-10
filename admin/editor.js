@@ -59,6 +59,12 @@
   if (!root) return;
 
   var campo = document.getElementById(root.dataset.campo);
+  if (!campo || campo.tagName !== "TEXTAREA" || !campo.form) {
+    // Sin el campo del formulario los bloques no se enviarían: mejor avisar que perder el trabajo
+    root.insertAdjacentHTML("afterbegin", '<p class="a-error" role="alert">Error del editor: no se encuentra el campo donde se guarda el contenido. No edites hasta recargar la página.</p>');
+    return;
+  }
+  var form = campo.form;
   var lista = root.querySelector("[data-ed-lista]");
   var barra = root.querySelector("[data-ed-barra]");
   var barraCasa = root.querySelector("[data-ed-barra-casa]");
@@ -290,6 +296,7 @@
       var b = bloques[indice(id)];
       if (!b) return;
       b.src = d.url; b.ancho = d.ancho; b.alto = d.alto;
+      marcarSucio();
       render(function () {
         var nuevo = liDe(id);
         nuevo.querySelector("[data-estado-subida]").textContent = "Imagen subida. Ahora escribe el texto alternativo.";
@@ -398,4 +405,33 @@
   });
 
   render();
+
+  /* ── Guardado y aviso de cambios sin guardar ────────────────────────── */
+  var estado = form.querySelector("[data-estado-cambios]");
+  var inicial = campo.value;
+  var sucio = false;
+
+  function marcarSucio() {
+    if (sucio) return;
+    sucio = true;
+    if (estado) estado.textContent = "Hay cambios sin guardar.";
+  }
+  form.addEventListener("input", marcarSucio);
+  form.addEventListener("change", function (e) { if (!e.target.matches("[type=file]")) marcarSucio(); });
+  // Los botones del editor (añadir, mover, eliminar) cambian el contenido sin disparar "input"
+  root.addEventListener("click", function () {
+    window.setTimeout(function () { if (campo.value !== inicial) marcarSucio(); }, 0);
+  });
+
+  form.addEventListener("submit", function (e) {
+    guardar(); // vuelca los bloques justo antes de enviar
+    var esVistaPrevia = e.submitter && e.submitter.hasAttribute("data-vista-previa");
+    if (!esVistaPrevia) sucio = false; // al guardar se sale de la página sin aviso
+  });
+
+  window.addEventListener("beforeunload", function (e) {
+    if (!sucio) return;
+    e.preventDefault();
+    e.returnValue = "";
+  });
 })();
