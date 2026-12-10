@@ -88,6 +88,9 @@ admin_header('Artículos', 'articulos');
           <td>
             <div class="a-actions">
               <a class="a-btn a-btn--ghost a-btn--sm" href="/admin/articulo.php?id=<?= (int) $a['id'] ?>">Editar<span class="sr-only"> «<?= e($a['titulo']) ?>»</span></a>
+              <?php if ($a['estado'] === 'publicado'): ?>
+                <a class="a-btn a-btn--ghost a-btn--sm" href="/blog/<?= e(rawurlencode($a['slug'])) ?>" target="_blank" rel="noopener">Ver<span class="sr-only"> «<?= e($a['titulo']) ?>» en la web (abre en pestaña nueva)</span></a>
+              <?php endif; ?>
               <form method="post" action="/admin/articulo-borrar.php" data-confirm="¿Borrar definitivamente «<?= e($a['titulo']) ?>»?">
                 <?= csrf_field() ?>
                 <input type="hidden" name="id" value="<?= (int) $a['id'] ?>">

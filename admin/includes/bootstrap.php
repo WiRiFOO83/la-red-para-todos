@@ -20,6 +20,18 @@ session_start();
 header('X-Robots-Tag: noindex, nofollow');
 header('Cache-Control: no-store');
 
+// Errores no controlados del panel: mensaje claro en vez de una página en blanco
+set_exception_handler(static function (Throwable $e): void {
+    error_log('[admin] ' . $e);
+    if (!headers_sent()) {
+        http_response_code(500);
+        header('Content-Type: text/plain; charset=utf-8');
+    }
+    echo $e instanceof DbNoDisponible
+        ? 'No se pudo conectar con la base de datos. Revisa las variables DB_* del servidor.'
+        : 'Ha ocurrido un error inesperado. Revisa los logs del contenedor en Coolify.';
+});
+
 function flash(string $msg, string $type = 'ok'): void
 {
     $_SESSION['flash'] = ['msg' => $msg, 'type' => $type];

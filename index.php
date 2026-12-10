@@ -1,4 +1,16 @@
-<!DOCTYPE html>
+<?php
+/* Portada. Todo es estático salvo el bloque «Último artículo», que sale de la base de datos. */
+declare(strict_types=1);
+require __DIR__ . '/includes/publico.php';
+
+try {
+    $ultimo = articulos_publicados([], 1)[0] ?? null;
+} catch (Throwable $e) {
+    // Si la base de datos falla, la portada se muestra igualmente, sin ese bloque
+    error_log('[web] Portada sin último artículo: ' . $e->getMessage());
+    $ultimo = null;
+}
+?><!DOCTYPE html>
 <html lang="es" data-theme="light">
 <head>
   <meta charset="utf-8">
@@ -60,6 +72,7 @@
   </section>
 
   <!-- Último artículo -->
+  <?php if ($ultimo): ?>
   <section aria-labelledby="ultimo-title" class="border-y border-border py-20 md:py-28">
     <div class="container-page">
       <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -69,19 +82,10 @@
         </div>
         <a class="inline-flex min-h-11 items-center gap-2 font-medium text-primary hover:text-primary-hover" href="/blog">Ver todos los artículos <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
       </div>
-      <article class="mt-12 grid gap-8 rounded-3xl border border-border bg-card p-6 shadow-soft md:grid-cols-2 md:p-8">
-        <figure class="rounded-3xl border border-border bg-secondary p-3 shadow-soft aspect-[4/3]">
-          <img src="/assets/blog.webp" alt="" class="h-full w-full rounded-2xl object-cover">
-        </figure>
-        <div class="flex flex-col justify-center">
-          <p class="font-mono text-xs uppercase tracking-[0.14em] text-ocre">Normativa</p>
-          <h3 class="mt-4 text-2xl md:text-3xl"><a class="hover:text-accent-foreground" href="/blog/web-perdiendo-clientes-incumpliendo-ley-accesibilidad">¿Está tu web perdiendo clientes e incumpliendo la ley de accesibilidad sin que nadie te lo haya dicho?</a></h3>
-          <p class="mt-4">Qué exigen la Ley 11/2023 y el RD 1112/2018, a quién afectan y cómo saber en qué punto está tu web.</p>
-          <a class="mt-6 inline-flex min-h-11 items-center gap-2 font-medium text-primary hover:text-primary-hover" aria-hidden="true" tabindex="-1" href="/blog/web-perdiendo-clientes-incumpliendo-ley-accesibilidad">Leer artículo <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
-        </div>
-      </article>
+      <div class="mt-12"><?= tarjeta_articulo($ultimo, 'h3', true) ?></div>
     </div>
   </section>
+  <?php endif; ?>
 
   <!-- Categorías -->
   <section aria-labelledby="temas-title" class="py-20 md:py-28">

@@ -88,7 +88,12 @@ admin_header($id ? 'Editar artículo' : 'Nuevo artículo', 'articulos');
 ?>
 <div class="a-toolbar">
   <h1><?= $id ? 'Editar artículo' : 'Nuevo artículo' ?></h1>
-  <a class="a-btn a-btn--ghost" href="/admin/">← Volver al listado</a>
+  <div class="a-actions">
+    <?php if ($id && ($articulo['estado'] ?? '') === 'publicado' && !empty($articulo['slug'])): ?>
+      <a class="a-btn a-btn--ghost" href="/blog/<?= e(rawurlencode($articulo['slug'])) ?>" target="_blank" rel="noopener">Ver en la web<span class="sr-only"> (abre en pestaña nueva)</span></a>
+    <?php endif; ?>
+    <a class="a-btn a-btn--ghost" href="/admin/">← Volver al listado</a>
+  </div>
 </div>
 
 <?php if ($errores || $erroresBloques): ?>

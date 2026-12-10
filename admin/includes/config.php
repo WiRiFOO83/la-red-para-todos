@@ -29,6 +29,9 @@ define('DB_USER', config_value($local, 'DB_USER', ''));
 define('DB_PASS', config_value($local, 'DB_PASS', ''));
 define('DB_NAME', config_value($local, 'DB_NAME', 'red_para_todos'));
 
+// Dirección pública de la web (para enlaces absolutos: canonical, og:image…)
+define('SITE_URL', rtrim(config_value($local, 'SITE_URL', 'https://redparatodos.sga-itec.com'), '/'));
+
 // Acceso provisional al panel. Cámbialo con ADMIN_USER / ADMIN_PASS en el servidor.
 define('ADMIN_USER', config_value($local, 'ADMIN_USER', 'admin'));
 define('ADMIN_PASS', config_value($local, 'ADMIN_PASS', '1234'));

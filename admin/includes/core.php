@@ -8,6 +8,11 @@ declare(strict_types=1);
 date_default_timezone_set('Europe/Madrid');
 require __DIR__ . '/config.php';
 // ── Base de datos ─────────────────────────────────────────────────────────
+/** Se lanza cuando no hay conexión con MySQL: cada página decide cómo mostrarlo. */
+final class DbNoDisponible extends RuntimeException
+{
+}
+
 function db(): mysqli
 {
     static $link = null;
@@ -17,9 +22,8 @@ function db(): mysqli
             $link = mysqli_connect(DB_HOST, DB_USER, DB_PASS, DB_NAME, DB_PORT);
             mysqli_set_charset($link, 'utf8mb4');
         } catch (mysqli_sql_exception $e) {
-            error_log('[admin] Error de conexión MySQL: ' . $e->getMessage());
-            http_response_code(500);
-            exit('No se pudo conectar con la base de datos. Revisa las variables DB_* del servidor.');
+            error_log('[web] Error de conexión MySQL: ' . $e->getMessage());
+            throw new DbNoDisponible('No se pudo conectar con la base de datos.', 0, $e);
         }
     }
     return $link;
