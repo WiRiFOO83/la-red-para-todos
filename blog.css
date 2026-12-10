@@ -1,0 +1,55 @@
+/*
+ * Piezas del cuerpo de los artículos que no existían en la web estática
+ * (las genera admin/includes/render.php). El resto usa las clases de styles.css.
+ */
+
+/* Lista con viñetas */
+.art-lista { list-style: disc; }
+.art-lista li::marker { color: var(--color-heading, #1A365D); }
+
+/* Imagen dentro del artículo */
+.art-figura img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+  border: 1px solid var(--color-border, #E8E1D6);
+  background: var(--color-secondary, #EFE8DD);
+}
+.art-figura figcaption {
+  margin-top: .75rem;
+  font-size: .9rem;
+  line-height: 1.6;
+  color: var(--color-foreground, #475569);
+}
+
+/* Cita */
+.art-cita {
+  border-left: 4px solid var(--color-primary, #B35734);
+  padding: .25rem 0 .25rem 1.5rem;
+}
+.art-cita blockquote p {
+  font-family: var(--font-display, "Outfit", sans-serif);
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: var(--color-heading, #1A365D);
+}
+.art-cita blockquote p + p { margin-top: 1rem; }
+.art-cita figcaption {
+  margin-top: .75rem;
+  font-size: .95rem;
+  color: var(--color-foreground, #475569);
+}
+
+/* HTML libre: estilos mínimos coherentes con el resto del artículo */
+.art-html > * + * { margin-top: 1.5rem; }
+.art-html p, .art-html li { font-size: 1.0625rem; line-height: 1.8; }
+.art-html a { color: var(--color-primary, #B35734); text-decoration: underline; text-underline-offset: .2em; }
+.art-html table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.art-html th, .art-html td { border: 1px solid var(--color-border, #E8E1D6); padding: .625rem .75rem; text-align: left; }
+.art-html th { background: var(--color-secondary, #EFE8DD); color: var(--color-heading, #1A365D); }
+.art-html iframe, .art-html video, .art-html img { max-width: 100%; border-radius: 1rem; }
+
+@media (min-width: 768px) {
+  .art-cita blockquote p { font-size: 1.4rem; }
+}

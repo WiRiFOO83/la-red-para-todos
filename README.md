@@ -26,7 +26,23 @@ Después abre `http://127.0.0.1:8080`.
 5. **Domain → `redparatodos.sga-itec.com`** (Coolify gestiona el SSL automáticamente)
 6. Deploy
 
-### Futuras ampliaciones
-- **PHP**: cambia la imagen base en `Dockerfile` a `php:8.3-fpm-alpine` y actualiza `nginx.conf` con el bloque `fastcgi_pass`
-- **MySQL/MariaDB**: añade un servicio de base de datos en Coolify y enlázalo al contenedor principal
+### Variables de entorno (Coolify → Environment Variables)
+| Variable | Uso |
+|---|---|
+| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASS`, `DB_NAME` | Conexión MySQL del panel `/admin` |
+| `ADMIN_USER`, `ADMIN_PASS` | Acceso al panel (por defecto `admin` / `1234`: cámbialo) |
+
+Las credenciales **no** se suben al repositorio (es público). Para tenerlas a mano en local, copia
+`admin/includes/config.local.example.php` como `admin/includes/config.local.php` (ignorado por git).
+
+## Panel de administración (`/admin`)
+- PHP 8.3 + mysqli, servido por PHP-FPM detrás de nginx en el mismo contenedor.
+- CRUD de artículos, categorías y tags (los tags se escriben a mano, separados por comas).
+- Esquema de la base de datos: [`sql/schema.sql`](sql/schema.sql). Ejecútalo una vez en el MySQL de Coolify.
+  Si ya tenías la primera versión, ejecuta solo [`sql/001-campos-visuales.sql`](sql/001-campos-visuales.sql).
+- El contenido de cada artículo se guarda como bloques (JSON) y se convierte en HTML con
+  `admin/includes/render.php`, usando las mismas clases que los artículos estáticos. Las piezas nuevas
+  (imágenes en el cuerpo, citas, listas con viñetas) se estilan en `blog.css`.
+- Las imágenes subidas se guardan en MySQL (tabla `medios`) y se sirven en `/media/{id}-{nombre}`:
+  así no se pierden al redesplegar el contenedor.
 

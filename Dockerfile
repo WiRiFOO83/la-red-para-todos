@@ -1,25 +1,31 @@
 # ─────────────────────────────────────────────
 #  La red para todos · Imagen de producción
-#  Fase actual: sitio estático (HTML / CSS / JS)
+#  nginx (sitio estático) + PHP-FPM (panel /admin con MySQL)
 # ─────────────────────────────────────────────
 #
-#  Para añadir PHP en el futuro cambia la base por:
-#    FROM php:8.3-fpm-alpine
-#  y añade en nginx.conf el bloque fastcgi_pass.
-#  Para MySQL añade un servicio en Coolify (MariaDB / MySQL).
+#  Variables de entorno necesarias (Coolify → Environment Variables):
+#    DB_HOST, DB_PORT, DB_USER, DB_PASS, DB_NAME
+#    ADMIN_USER, ADMIN_PASS   (acceso al panel; por defecto admin / 1234)
 # ─────────────────────────────────────────────
 
-FROM nginx:stable-alpine
+FROM php:8.3-fpm-alpine
 
-# Elimina la página de bienvenida por defecto
-RUN rm -f /etc/nginx/conf.d/default.conf
+# nginx + extensión mysqli.
+# clear_env = no: PHP-FPM ve las variables de entorno del contenedor (DB_*, ADMIN_*).
+# expose_php = Off: no anuncia la versión de PHP. Límites de subida para las imágenes (máx. 5 MB).
+RUN apk add --no-cache nginx \
+ && docker-php-ext-install mysqli \
+ && rm -f /etc/nginx/http.d/default.conf \
+ && printf '[www]\nclear_env = no\n' > /usr/local/etc/php-fpm.d/zz-env.conf \
+ && printf 'expose_php = Off\nupload_max_filesize = 8M\npost_max_size = 12M\n' > /usr/local/etc/php/conf.d/zz-custom.ini
 
-# Instala nuestra configuración de nginx
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+# Configuración de nginx
+COPY nginx.conf /etc/nginx/http.d/default.conf
 
-# Copia el sitio estático
+# Copia el sitio
 COPY . /usr/share/nginx/html/
 
 EXPOSE 80
 
-CMD ["nginx", "-g", "daemon off;"]
+# PHP-FPM en segundo plano y nginx en primer plano
+CMD ["sh", "-c", "php-fpm -D && exec nginx -g 'daemon off;'"]
