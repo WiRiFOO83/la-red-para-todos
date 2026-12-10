@@ -1,0 +1,80 @@
+/* Banner de cookies: usa las variables de color y tipografía de styles.css,
+   así sigue a la web si cambia la paleta. Cargar después de cookieconsent.css. */
+#cc-main {
+  --cc-font-family: var(--font-sans, "Inter", ui-sans-serif, system-ui, sans-serif);
+  --cc-bg: var(--color-card, #FFFFFF);
+  --cc-primary-color: var(--color-heading, #1A365D);
+  --cc-secondary-color: var(--color-foreground, #475569);
+  --cc-link-color: var(--color-primary-hover, #97492C);
+  --cc-modal-border-radius: 1.25rem;
+  --cc-btn-border-radius: 999px;
+
+  /* Botón principal: terracota con texto blanco (contraste AA) */
+  --cc-btn-primary-bg: var(--color-primary, #B35734);
+  --cc-btn-primary-color: var(--color-primary-foreground, #FFFFFF);
+  --cc-btn-primary-border-color: var(--color-primary, #B35734);
+  --cc-btn-primary-hover-bg: var(--color-primary-hover, #97492C);
+  --cc-btn-primary-hover-color: var(--color-primary-foreground, #FFFFFF);
+  --cc-btn-primary-hover-border-color: var(--color-primary-hover, #97492C);
+
+  /* «Rechazar» y «Configurar»: mismo tamaño y presencia que «Aceptar» */
+  --cc-btn-secondary-bg: var(--color-card, #FFFFFF);
+  --cc-btn-secondary-color: var(--color-heading, #1A365D);
+  --cc-btn-secondary-border-color: var(--color-heading, #1A365D);
+  --cc-btn-secondary-hover-bg: var(--color-secondary, #EFE8DD);
+  --cc-btn-secondary-hover-color: var(--color-heading, #1A365D);
+  --cc-btn-secondary-hover-border-color: var(--color-heading, #1A365D);
+
+  --cc-separator-border-color: var(--color-border, #E8E1D6);
+  --cc-toggle-on-bg: var(--color-heading, #1A365D);
+  --cc-toggle-off-bg: var(--color-input, #857D6E);
+  --cc-toggle-readonly-bg: var(--color-border-strong, #CFC6B8);
+  --cc-toggle-readonly-knob-icon-color: var(--color-foreground, #475569);
+  --cc-cookie-category-block-bg: var(--color-background, #FBF9F5);
+  --cc-cookie-category-block-border: var(--color-border, #E8E1D6);
+  --cc-cookie-category-block-hover-bg: var(--color-secondary, #EFE8DD);
+  --cc-cookie-category-block-hover-border: var(--color-border-strong, #CFC6B8);
+  --cc-cookie-category-expanded-block-bg: var(--color-card, #FFFFFF);
+  --cc-cookie-category-expanded-block-hover-bg: var(--color-background, #FBF9F5);
+  --cc-footer-bg: var(--color-secondary, #EFE8DD);
+  --cc-footer-color: var(--color-heading, #1A365D);
+  --cc-footer-border-color: var(--color-border, #E8E1D6);
+  --cc-overlay-bg: rgb(26 54 93 / .55);
+}
+
+/* Títulos con la tipografía de los encabezados de la web */
+#cc-main .cm__title,
+#cc-main .pm__title,
+#cc-main .pm__section-title {
+  font-family: var(--font-display, "Outfit", "Inter", sans-serif);
+  color: var(--color-heading, #1A365D);
+}
+
+/* Enlaces subrayados (no depender solo del color) */
+#cc-main a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+/* Foco visible y consistente con el resto de la web */
+#cc-main :focus-visible {
+  outline: 3px solid var(--color-ring, #1A365D) !important;
+  outline-offset: 2px;
+}
+
+/* Objetivos táctiles de al menos 44 px */
+#cc-main .cm__btn,
+#cc-main .pm__btn {
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+
+/* Botón «Configurar cookies» del pie: se ve como los demás enlaces */
+.cc-pie-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}

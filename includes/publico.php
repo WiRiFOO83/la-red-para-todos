@@ -14,17 +14,25 @@ const ASSETS_V = '20261208-2';
 const BLOG_CSS_V = '20261210-1';
 const SITIO = 'La red para todos';
 const OG_IMAGEN_DEFECTO = 'https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/lovp_1enm8b9se69svr75h87wr0er6p/2044ec22bdce0bc6ef4a4c18564deb4a_1795806310897.png';
-/** Google Tag Manager con consentimiento denegado por defecto (ver también las páginas estáticas). */
+/** Google Tag Manager + banner de cookies. La misma etiqueta está copiada en las páginas estáticas y en index.php. */
 const ETIQUETA_GTM = <<<'HTML'
-<!-- Google Tag Manager (GTM-WH2NC3CL). Consentimiento denegado por defecto hasta tener banner de cookies -->
+<!-- Google Tag Manager (GTM-WH2NC3CL). Consentimiento denegado salvo que se acepte en el banner de cookies -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied'});
+  // Estado inicial del consentimiento: denegado salvo que la persona ya aceptara la analítica en el banner (cookie cc_cookie)
+  var ccAnalitica = false;
+  try { var cc = document.cookie.match(/(?:^|; )cc_cookie=([^;]*)/); ccAnalitica = !!cc && JSON.parse(decodeURIComponent(cc[1])).categories.indexOf('analytics') !== -1; } catch (e) {}
+  gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: ccAnalitica ? 'granted' : 'denied', wait_for_update: 500});
   gtag('js', new Date());
 </script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WH2NC3CL"></script>
 <!-- Fin Google Tag Manager -->
+<!-- Banner de cookies (CookieConsent v3, MIT) -->
+<link rel="stylesheet" href="/assets/vendor/cookieconsent/cookieconsent.css?v=3.3.1">
+<link rel="stylesheet" href="/assets/cookies.css?v=20261210-1">
+<script defer src="/assets/vendor/cookieconsent/cookieconsent.umd.js?v=3.3.1"></script>
+<script defer src="/assets/cookies.js?v=20261210-1"></script>
 HTML;
 
 const ICONO_FLECHA = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>';
@@ -184,6 +192,7 @@ function publico_pie(string $actual = '', string $scripts = ''): void
         <li><a class="<?= PIE_LINK ?>" href="/aviso-legal">Aviso legal</a></li>
         <li><a class="<?= PIE_LINK ?>" href="/politica-de-privacidad">Política de privacidad</a></li>
         <li><a class="<?= PIE_LINK ?>" href="/politica-de-cookies">Política de cookies</a></li>
+        <li><button type="button" class="cc-pie-btn <?= PIE_LINK ?>" data-cc="show-preferencesModal" aria-haspopup="dialog">Configurar cookies</button></li>
         <li><a class="<?= PIE_LINK ?>" href="/declaracion-de-accesibilidad">Declaración de accesibilidad</a></li>
       </ul>
     </nav>

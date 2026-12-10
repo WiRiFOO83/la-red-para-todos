@@ -14,15 +14,23 @@ try {
 <html lang="es" data-theme="light">
 <head>
   <meta charset="utf-8">
-<!-- Google Tag Manager (GTM-WH2NC3CL). Consentimiento denegado por defecto hasta tener banner de cookies -->
+<!-- Google Tag Manager (GTM-WH2NC3CL). Consentimiento denegado salvo que se acepte en el banner de cookies -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied'});
+  // Estado inicial del consentimiento: denegado salvo que la persona ya aceptara la analítica en el banner (cookie cc_cookie)
+  var ccAnalitica = false;
+  try { var cc = document.cookie.match(/(?:^|; )cc_cookie=([^;]*)/); ccAnalitica = !!cc && JSON.parse(decodeURIComponent(cc[1])).categories.indexOf('analytics') !== -1; } catch (e) {}
+  gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: ccAnalitica ? 'granted' : 'denied', wait_for_update: 500});
   gtag('js', new Date());
 </script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WH2NC3CL"></script>
 <!-- Fin Google Tag Manager -->
+<!-- Banner de cookies (CookieConsent v3, MIT) -->
+<link rel="stylesheet" href="/assets/vendor/cookieconsent/cookieconsent.css?v=3.3.1">
+<link rel="stylesheet" href="/assets/cookies.css?v=20261210-1">
+<script defer src="/assets/vendor/cookieconsent/cookieconsent.umd.js?v=3.3.1"></script>
+<script defer src="/assets/cookies.js?v=20261210-1"></script>
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>La red para todos | Blog de accesibilidad web</title>
@@ -205,6 +213,7 @@ try {
         <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/aviso-legal">Aviso legal</a></li>
         <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/politica-de-privacidad">Política de privacidad</a></li>
         <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/politica-de-cookies">Política de cookies</a></li>
+        <li><button type="button" class="cc-pie-btn inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" data-cc="show-preferencesModal" aria-haspopup="dialog">Configurar cookies</button></li>
         <li><a class="inline-flex min-h-11 items-center text-[0.95rem] text-heading transition-colors hover:text-accent-foreground md:min-h-9" href="/declaracion-de-accesibilidad">Declaración de accesibilidad</a></li>
       </ul>
     </nav>
