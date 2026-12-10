@@ -14,6 +14,19 @@ const ASSETS_V = '20261208-2';
 const BLOG_CSS_V = '20261210-1';
 const SITIO = 'La red para todos';
 const OG_IMAGEN_DEFECTO = 'https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/lovp_1enm8b9se69svr75h87wr0er6p/2044ec22bdce0bc6ef4a4c18564deb4a_1795806310897.png';
+/** Google Tag Manager con consentimiento denegado por defecto (ver también las páginas estáticas). */
+const ETIQUETA_GTM = <<<'HTML'
+<!-- Google Tag Manager (GTM-PSRQMCRL). Consentimiento denegado por defecto hasta tener banner de cookies -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied'});
+  gtag('js', new Date());
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PSRQMCRL"></script>
+<!-- Fin Google Tag Manager -->
+HTML;
+
 const ICONO_FLECHA = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>';
 
 const NAV_LINK = 'inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] text-heading transition-colors hover:text-accent-foreground';
@@ -114,7 +127,9 @@ function publico_cabecera(array $meta, string $actual = ''): void
         }
         return $h;
     };
-    ?><!DOCTYPE html><html lang="es" data-theme="light"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+    ?><!DOCTYPE html><html lang="es" data-theme="light"><head><meta charset="utf-8"/>
+<?= ETIQUETA_GTM ?>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=DM+Sans:wght@400;500;600&amp;family=Outfit:wght@500;600;700&amp;display=swap"/>
 <link rel="stylesheet" href="/styles.css?v=<?= ASSETS_V ?>"/>
