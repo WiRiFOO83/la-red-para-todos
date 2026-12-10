@@ -14,14 +14,14 @@ try {
 <html lang="es" data-theme="light">
 <head>
   <meta charset="utf-8">
-<!-- Google Tag Manager (GTM-PSRQMCRL). Consentimiento denegado por defecto hasta tener banner de cookies -->
+<!-- Google Tag Manager (GTM-WH2NC3CL). Consentimiento denegado por defecto hasta tener banner de cookies -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied'});
   gtag('js', new Date());
 </script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PSRQMCRL"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WH2NC3CL"></script>
 <!-- Fin Google Tag Manager -->
 
   <meta name="viewport" content="width=device-width, initial-scale=1">

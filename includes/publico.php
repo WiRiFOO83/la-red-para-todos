@@ -16,14 +16,14 @@ const SITIO = 'La red para todos';
 const OG_IMAGEN_DEFECTO = 'https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/lovp_1enm8b9se69svr75h87wr0er6p/2044ec22bdce0bc6ef4a4c18564deb4a_1795806310897.png';
 /** Google Tag Manager con consentimiento denegado por defecto (ver también las páginas estáticas). */
 const ETIQUETA_GTM = <<<'HTML'
-<!-- Google Tag Manager (GTM-PSRQMCRL). Consentimiento denegado por defecto hasta tener banner de cookies -->
+<!-- Google Tag Manager (GTM-WH2NC3CL). Consentimiento denegado por defecto hasta tener banner de cookies -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied'});
   gtag('js', new Date());
 </script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PSRQMCRL"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WH2NC3CL"></script>
 <!-- Fin Google Tag Manager -->
 HTML;
 
