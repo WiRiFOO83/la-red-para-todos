@@ -198,46 +198,64 @@
     }
     .pc-test .test-footer p + p { margin-top: .4rem; }
 
-    /* Registration gate */
-    #reg-section {
-      padding: 3rem 0 5rem;
+    /* Intro */
+    #test-intro {
+      padding: 3rem 0 3rem;
     }
-    #reg-section .wrap {
+    #test-intro .wrap {
       width: 100%;
       max-width: 76rem;
       margin-inline: auto;
       padding-inline: 1.25rem;
     }
-    @media (min-width: 768px) { #reg-section .wrap { padding-inline: 2rem; } }
-    #reg-section .grid {
+    @media (min-width: 768px) { #test-intro .wrap { padding-inline: 2rem; } }
+    #test-intro .grid {
       display: grid;
       gap: 2.5rem;
     }
     @media (min-width: 1024px) {
-      #reg-section .grid { grid-template-columns: 7fr 5fr; gap: 4rem; }
+      #test-intro .grid { grid-template-columns: 7fr 5fr; gap: 4rem; align-items: start; }
     }
-    #reg-section ul { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-direction: column; gap: 1rem; }
-    #reg-section li { display: flex; align-items: flex-start; gap: .75rem; font-size: 1rem; }
-    #reg-section li svg { flex-shrink: 0; margin-top: .15rem; color: var(--primary); }
-    #reg-section .form-col {
+    #test-intro ul { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-direction: column; gap: 1rem; }
+    #test-intro li { display: flex; align-items: flex-start; gap: .75rem; font-size: 1rem; }
+    #test-intro li svg { flex-shrink: 0; margin-top: .15rem; color: var(--primary); }
+    #test-intro .info-col {
       border-top: 1px solid var(--border); padding-top: 2rem;
     }
     @media (min-width: 1024px) {
-      #reg-section .form-col { border-top: none; border-left: 1px solid var(--border); padding-top: 0; padding-left: 2.5rem; }
+      #test-intro .info-col { border-top: none; border-left: 1px solid var(--border); padding-top: 0; padding-left: 2.5rem; }
     }
-    #reg-section h2 { font-size: 1.5rem; }
-    #reg-section .form-col p { margin-top: .75rem; color: var(--foreground); font-size: .9375rem; }
-    #reg-section .field-group { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
-    #reg-section label { display: block; font-size: .875rem; font-weight: 500; color: var(--heading); margin-bottom: .4rem; }
-    #reg-section input[type=email] {
-      width: 100%; padding: .75rem 1rem; border-radius: .75rem;
-      border: 1px solid var(--input); background: var(--background);
-      font-size: 1rem; color: var(--heading);
-      transition: border-color .15s;
-      box-sizing: border-box;
+    #test-intro h2 { font-size: 1.5rem; }
+    #test-intro .info-col p { margin-top: .75rem; color: var(--foreground); font-size: .9375rem; }
+    #test-intro .info-col .btn { margin-top: 1.5rem; }
+    #test-intro .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      min-height: 2.75rem; padding: .625rem 1.5rem; border-radius: 999px;
+      font-size: .9375rem; font-weight: 500; text-decoration: none;
+      background: #B35734; color: #ffffff; transition: background .15s;
     }
-    #reg-section input[type=email]:focus { outline: 3px solid var(--ring); outline-offset: 3px; border-color: var(--primary); }
-    #reg-note { margin-top: 3rem; max-width: 40rem; border-top: 1px solid var(--border); padding-top: 1.25rem; font-size: .875rem; color: var(--foreground); }
+    #test-intro .btn:hover { background: #97492C; }
+    .pc-test .test-hd h2 { font-size: 1.75rem; line-height: 1.15; color: #1A365D; }
+    @media (min-width: 768px) { .pc-test .test-hd h2 { font-size: 2rem; } }
+
+    /* Envío opcional del resultado por email */
+    .pc-test .envio label { display: block; font-size: .875rem; font-weight: 500; color: #1A365D; margin-bottom: .4rem; }
+    .pc-test .envio-fila { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .pc-test .envio input[type=email] {
+      flex: 1 1 16rem; min-height: 2.75rem; padding: .625rem 1rem; border-radius: .75rem;
+      border: 1px solid var(--input, #c8c5be); background: #fbf9f5;
+      font-size: 1rem; color: #1A365D; box-sizing: border-box;
+    }
+    .pc-test .envio input[type=email]:focus { outline: 3px solid var(--ring, #B35734); outline-offset: 3px; border-color: #B35734; }
+    .pc-test .envio input[aria-invalid=true] { border-color: #c0392b; }
+    .pc-test .envio .envio-error { margin: .5rem 0 0; font-size: .875rem; font-weight: 500; color: #c0392b; }
+    .pc-test .envio .envio-legal { margin: .75rem 0 0; font-size: .8125rem; color: #475569; }
+    .pc-test .envio .envio-legal a { color: #97492C; text-decoration: underline; text-underline-offset: 2px; }
+    .pc-test .envio .envio-estado:not(:empty) {
+      margin: 1rem 0 0; padding: .75rem 1rem; border-radius: .75rem;
+      background: #f5ede8; border: 1px solid rgba(179,87,52,.4); color: #1A365D; font-size: .9375rem;
+    }
+    #test-note { margin-top: 3rem; max-width: 40rem; border-top: 1px solid var(--border); padding-top: 1.25rem; font-size: .875rem; color: var(--foreground); }
   </style>
 </head>
 <body>
@@ -261,13 +279,13 @@
 
   <main id="contenido" tabindex="-1" class="outline-none">
 
-    <!-- Registration gate -->
-    <section id="reg-section" aria-labelledby="test-registration-title">
+    <!-- Intro -->
+    <section id="test-intro" aria-labelledby="test-title">
       <div class="wrap">
         <div class="grid">
           <div>
             <p class="eyebrow">Test inicial · Accesibilidad digital</p>
-            <h1 id="test-registration-title" class="mt-5 text-4xl md:text-5xl">El Test de los 10 Puntos Ciegos Digitales</h1>
+            <h1 id="test-title" class="mt-5 text-4xl md:text-5xl">El Test de los 10 Puntos Ciegos Digitales</h1>
             <p class="mt-6 max-w-xl text-lg">Descubre qué barreras de accesibilidad podrían estar pasando desapercibidas en tu web y qué aspectos conviene revisar.</p>
             <ul>
               <li>
@@ -284,31 +302,23 @@
               </li>
             </ul>
           </div>
-          <div class="form-col">
-            <h2>Da el primer paso</h2>
-            <p>Introduce tu email para acceder al test y conocer tu resultado al terminar.</p>
-            <form id="reg-form" novalidate>
-              <div class="field-group">
-                <div>
-                  <label for="reg-email">Email <span style="color:var(--primary)" aria-hidden="true">*</span></label>
-                  <input type="email" id="reg-email" name="email" autocomplete="email" required aria-required="true" placeholder="tu@email.es">
-                  <p id="reg-email-error" role="alert" style="display:none;color:var(--destructive);font-size:.875rem;margin-top:.4rem;font-weight:500"></p>
-                </div>
-                <button type="submit" class="btn" style="align-self:flex-start">Acceder al test →</button>
-              </div>
-            </form>
+          <div class="info-col">
+            <h2>Sin registro, en unos minutos</h2>
+            <p>Responde a las preguntas y verás tu resultado al momento. No hace falta dejar ningún dato.</p>
+            <p>Al terminar, si quieres, podrás pedir que te enviemos el resultado por email.</p>
+            <a class="btn" href="#preguntas">Empezar el test ↓</a>
           </div>
         </div>
-        <p id="reg-note">Este test es una orientación inicial y no sustituye a una auditoría de accesibilidad.</p>
+        <p id="test-note">Este test es una orientación inicial y no sustituye a una auditoría de accesibilidad.</p>
       </div>
     </section>
 
-    <!-- Test quiz (hidden until registration) -->
-    <div class="pc-test" id="pc-test" hidden>
+    <!-- Test -->
+    <div class="pc-test" id="pc-test">
       <div class="wrap">
         <div class="test-hd">
-          <p class="kicker">Test inicial · Accesibilidad digital</p>
-          <h1 id="test-questions-title" tabindex="-1">El Test de los 10 Puntos Ciegos Digitales</h1>
+          <p class="kicker">Las 10 preguntas</p>
+          <h2 id="preguntas" tabindex="-1">Responde sobre tu web</h2>
           <p class="lead">Responde con honestidad sobre la situación actual de tu web. No hay respuestas correctas o incorrectas, solo el punto de partida real de tu negocio.</p>
           <div class="prog" aria-hidden="true">
             <div class="bar"><span id="pb" style="width:0%"></span></div>
@@ -477,6 +487,20 @@
           <div class="res-h"><h2>${lv.range}</h2><span class="badge">${lv.badge}</span></div>
           <p>${lv.text}</p>
         </div>
+        <div class="cta envio">
+          <h2 id="envio-titulo">Recibe tu resultado por email</h2>
+          <p>Es opcional. Te lo enviamos para que puedas consultarlo más adelante o compartirlo con tu equipo.</p>
+          <form id="envio-form" novalidate aria-labelledby="envio-titulo">
+            <label for="envio-email">Tu email</label>
+            <div class="envio-fila">
+              <input type="email" id="envio-email" name="email" autocomplete="email" spellcheck="false" aria-describedby="envio-error envio-legal">
+              <button type="submit" class="btn">Enviarme el resultado</button>
+            </div>
+            <p id="envio-error" class="envio-error" hidden></p>
+            <p id="envio-legal" class="envio-legal">Solo usaremos tu email para enviarte este resultado. Más información en la <a href="/politica-de-privacidad">política de privacidad</a>.</p>
+          </form>
+          <p id="envio-estado" class="envio-estado" role="status"></p>
+        </div>
         <div class="cta">
           <h2>Sigue aprendiendo</h2>
           <p>En el blog encontrarás guías y artículos para entender cada uno de estos puntos y empezar a mejorarlos paso a paso.</p>
@@ -497,31 +521,34 @@
         resultEl.innerHTML = "";
         document.getElementById("pb").style.width = "0%";
         document.getElementById("pt").textContent = "0/10";
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        const titulo = document.getElementById("preguntas");
+        titulo.focus({ preventScroll: true });
+        titulo.scrollIntoView({ block: "start", behavior: "smooth" });
       });
-    });
 
-    // ---- Registration gate ----
-    const regForm = document.getElementById("reg-form");
-    const regSection = document.getElementById("reg-section");
-    const testSection = document.getElementById("pc-test");
-
-    regForm.addEventListener("submit", e => {
-      e.preventDefault();
-      const email = document.getElementById("reg-email").value.trim();
-      const errEl = document.getElementById("reg-email-error");
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        errEl.textContent = "Introduce un email válido para acceder al test.";
-        errEl.style.display = "block";
-        document.getElementById("reg-email").setAttribute("aria-invalid", "true");
-        document.getElementById("reg-email").setAttribute("aria-describedby", "reg-email-error");
-        return;
-      }
-      errEl.style.display = "none";
-      regSection.hidden = true;
-      testSection.hidden = false;
-      document.getElementById("test-questions-title").focus();
-      window.scrollTo({ top: 0, behavior: "instant" });
+      // Envío por email: por ahora solo interfaz, no se envía ni se guarda nada.
+      const envioForm = document.getElementById("envio-form");
+      envioForm.addEventListener("submit", ev => {
+        ev.preventDefault();
+        const input = document.getElementById("envio-email");
+        const error = document.getElementById("envio-error");
+        const estado = document.getElementById("envio-estado");
+        const email = input.value.trim();
+        estado.textContent = "";
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          error.textContent = email
+            ? "Revisa el email: debe tener un formato como nombre@dominio.es."
+            : "Escribe tu email para poder enviarte el resultado.";
+          error.hidden = false;
+          input.setAttribute("aria-invalid", "true");
+          input.focus();
+          return;
+        }
+        error.hidden = true;
+        error.textContent = "";
+        input.removeAttribute("aria-invalid");
+        estado.textContent = "Gracias. El envío por email todavía no está activo, así que no hemos enviado ni guardado tu dirección. Muy pronto podrás recibir aquí tu resultado.";
+      });
     });
   </script>
 </body>
