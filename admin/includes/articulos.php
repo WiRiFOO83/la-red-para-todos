@@ -149,10 +149,23 @@ function articulo_vacio(): array
  */
 function articulo_desde_post(): array
 {
-    $p = static fn(string $k): string => trim((string) ($_POST[$k] ?? ''));
-
     $bloquesRaw = json_decode((string) ($_POST['contenido'] ?? '[]'), true);
-    $bloques = normalizar_bloques(is_array($bloquesRaw) && array_is_list($bloquesRaw) ? $bloquesRaw : []);
+    $datos = $_POST;
+    $datos['destacado'] = isset($_POST['destacado']) ? 1 : 0;
+    return articulo_desde_datos($datos, is_array($bloquesRaw) && array_is_list($bloquesRaw) ? $bloquesRaw : []);
+}
+
+/**
+ * Valida los datos de un artículo, vengan del formulario del panel o de la API.
+ * $d: campos de texto (titulo, slug, extracto, categoria_id, autor, fecha, estado, destacado, imagen,
+ * imagen_alt, meta_titulo, meta_descripcion, og_imagen, tags). $bloquesRaw: lista de bloques sin limpiar.
+ * Devuelve [articulo, bloques, errores por campo, errores de bloques].
+ */
+function articulo_desde_datos(array $d, array $bloquesRaw): array
+{
+    $p = static fn(string $k): string => is_scalar($d[$k] ?? null) ? trim((string) $d[$k]) : '';
+
+    $bloques = normalizar_bloques($bloquesRaw);
 
     $a = [
         'titulo'           => $p('titulo'),
@@ -163,7 +176,7 @@ function articulo_desde_post(): array
         'autor'            => $p('autor'),
         'fecha'            => $p('fecha'),
         'estado'           => $p('estado') === 'publicado' ? 'publicado' : 'borrador',
-        'destacado'        => isset($_POST['destacado']) ? 1 : 0,
+        'destacado'        => !empty($d['destacado']) ? 1 : 0,
         'imagen'           => $p('imagen'),
         'imagen_alt'       => $p('imagen_alt'),
         'meta_titulo'      => $p('meta_titulo'),
@@ -187,7 +200,12 @@ function articulo_desde_post(): array
 
     $fecha = DateTime::createFromFormat('Y-m-d\TH:i', $a['fecha'])
         ?: DateTime::createFromFormat('Y-m-d\TH:i:s', $a['fecha'])
-        ?: DateTime::createFromFormat('Y-m-d H:i:s', $a['fecha']);
+        ?: DateTime::createFromFormat('Y-m-d H:i:s', $a['fecha'])
+        ?: DateTime::createFromFormat('!Y-m-d', $a['fecha']);
+    // ISO 8601 con zona horaria (lo habitual en una API): se pasa a la hora de Madrid
+    if (!$fecha && ($iso = DateTime::createFromFormat(DATE_ATOM, $a['fecha']) ?: DateTime::createFromFormat('Y-m-d\TH:i:s.vP', $a['fecha']))) {
+        $fecha = $iso->setTimezone(new DateTimeZone('Europe/Madrid'));
+    }
     if (!$fecha) {
         $err['fecha'] = 'Indica una fecha válida.';
     } else {
@@ -210,4 +228,67 @@ function articulo_desde_post(): array
     }
 
     return [$a, $bloques, $err, validar_bloques($bloques)];
+}
+
+/**
+ * Guarda un artículo ya validado (crea si $id es 0) junto con sus tags. Devuelve el id.
+ */
+function guardar_articulo(int $id, array $articulo): int
+{
+    $slug = unique_slug('articulos', $articulo['slug'] ?: slugify($articulo['titulo']), $id);
+    $nulo = static fn(string $v): ?string => $v !== '' ? $v : null;
+    $valores = [
+        $articulo['titulo'], $slug, $nulo($articulo['extracto']), $articulo['contenido'],
+        $nulo($articulo['imagen']), $nulo($articulo['imagen_alt']),
+        $articulo['categoria_id'], $articulo['autor'], $articulo['fecha'], $articulo['estado'], $articulo['destacado'],
+        $nulo($articulo['meta_titulo']), $nulo($articulo['meta_descripcion']), $nulo($articulo['og_imagen']),
+    ];
+
+    db()->begin_transaction();
+    try {
+        if ($id) {
+            q('UPDATE articulos SET titulo = ?, slug = ?, extracto = ?, contenido = ?, imagen = ?, imagen_alt = ?,
+                      categoria_id = ?, autor = ?, fecha = ?, estado = ?, destacado = ?,
+                      meta_titulo = ?, meta_descripcion = ?, og_imagen = ?
+                WHERE id = ?', [...$valores, $id]);
+        } else {
+            q('INSERT INTO articulos (titulo, slug, extracto, contenido, imagen, imagen_alt,
+                                      categoria_id, autor, fecha, estado, destacado,
+                                      meta_titulo, meta_descripcion, og_imagen)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', $valores);
+            $id = (int) db()->insert_id;
+        }
+        sync_tags($id, $articulo['tags']);
+        db()->commit();
+    } catch (Throwable $ex) {
+        db()->rollback();
+        throw $ex;
+    }
+    return $id;
+}
+
+// ── Tags ──────────────────────────────────────────────────────────────────
+/** Convierte "accesibilidad, WCAG, ley" en una lista sin duplicados. */
+function parse_tags(string $csv): array
+{
+    $out = [];
+    foreach (explode(',', $csv) as $name) {
+        $name = trim(preg_replace('/\s+/', ' ', $name));
+        $slug = slugify($name);
+        if ($name !== '' && $slug !== '' && !isset($out[$slug])) {
+            $out[$slug] = mb_substr($name, 0, 60);
+        }
+    }
+    return $out;
+}
+
+/** Sustituye los tags del artículo, creando los que no existan. */
+function sync_tags(int $articuloId, string $csv): void
+{
+    q('DELETE FROM articulo_tag WHERE articulo_id = ?', [$articuloId]);
+    foreach (parse_tags($csv) as $slug => $name) {
+        q('INSERT INTO tags (nombre, slug) VALUES (?, ?) ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id)', [$name, $slug]);
+        $tagId = (int) db()->insert_id;
+        q('INSERT IGNORE INTO articulo_tag (articulo_id, tag_id) VALUES (?, ?)', [$articuloId, $tagId]);
+    }
 }

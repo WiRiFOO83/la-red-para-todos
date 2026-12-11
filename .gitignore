@@ -5,3 +5,4 @@ build-static.js
 clean-static-pages.js
 gen-legal.js
 admin/includes/config.local.php
+.api.local

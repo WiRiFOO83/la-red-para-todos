@@ -5,7 +5,7 @@
 #
 #  Variables de entorno necesarias (Coolify → Environment Variables):
 #    DB_HOST, DB_PORT, DB_USER, DB_PASS, DB_NAME
-#    ADMIN_USER, ADMIN_PASS   (acceso al panel; por defecto admin / 1234)
+#    ADMIN_USER, ADMIN_PASS   (acceso al panel y a la API /api/articulos; por defecto admin / 1234)
 # ─────────────────────────────────────────────
 
 FROM php:8.3-fpm-alpine

@@ -32,35 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     [$articulo, $bloques, $errores, $erroresBloques] = articulo_desde_post();
 
     if (!$errores && !$erroresBloques) {
-        $slug = unique_slug('articulos', $articulo['slug'] ?: slugify($articulo['titulo']), $id);
-        $nulo = static fn(string $v): ?string => $v !== '' ? $v : null;
-        $valores = [
-            $articulo['titulo'], $slug, $nulo($articulo['extracto']), $articulo['contenido'],
-            $nulo($articulo['imagen']), $nulo($articulo['imagen_alt']),
-            $articulo['categoria_id'], $articulo['autor'], $articulo['fecha'], $articulo['estado'], $articulo['destacado'],
-            $nulo($articulo['meta_titulo']), $nulo($articulo['meta_descripcion']), $nulo($articulo['og_imagen']),
-        ];
-
-        db()->begin_transaction();
-        try {
-            if ($id) {
-                q('UPDATE articulos SET titulo = ?, slug = ?, extracto = ?, contenido = ?, imagen = ?, imagen_alt = ?,
-                          categoria_id = ?, autor = ?, fecha = ?, estado = ?, destacado = ?,
-                          meta_titulo = ?, meta_descripcion = ?, og_imagen = ?
-                    WHERE id = ?', [...$valores, $id]);
-            } else {
-                q('INSERT INTO articulos (titulo, slug, extracto, contenido, imagen, imagen_alt,
-                                          categoria_id, autor, fecha, estado, destacado,
-                                          meta_titulo, meta_descripcion, og_imagen)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', $valores);
-                $id = (int) db()->insert_id;
-            }
-            sync_tags($id, $articulo['tags']);
-            db()->commit();
-        } catch (Throwable $ex) {
-            db()->rollback();
-            throw $ex;
-        }
+        $id = guardar_articulo($id, $articulo);
 
         // Deja claro si el artículo se ve ya en la web o no
         if ($articulo['estado'] !== 'publicado') {

@@ -78,29 +78,3 @@ function require_login(): void
         redirect('/admin/login.php');
     }
 }
-
-// ── Tags ──────────────────────────────────────────────────────────────────
-/** Convierte "accesibilidad, WCAG, ley" en una lista sin duplicados. */
-function parse_tags(string $csv): array
-{
-    $out = [];
-    foreach (explode(',', $csv) as $name) {
-        $name = trim(preg_replace('/\s+/', ' ', $name));
-        $slug = slugify($name);
-        if ($name !== '' && $slug !== '' && !isset($out[$slug])) {
-            $out[$slug] = mb_substr($name, 0, 60);
-        }
-    }
-    return $out;
-}
-
-/** Sustituye los tags del artículo, creando los que no existan. */
-function sync_tags(int $articuloId, string $csv): void
-{
-    q('DELETE FROM articulo_tag WHERE articulo_id = ?', [$articuloId]);
-    foreach (parse_tags($csv) as $slug => $name) {
-        q('INSERT INTO tags (nombre, slug) VALUES (?, ?) ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id)', [$name, $slug]);
-        $tagId = (int) db()->insert_id;
-        q('INSERT IGNORE INTO articulo_tag (articulo_id, tag_id) VALUES (?, ?)', [$articuloId, $tagId]);
-    }
-}

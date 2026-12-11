@@ -32,7 +32,7 @@ Después abre `http://127.0.0.1:8080`.
 | Variable | Uso |
 |---|---|
 | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASS`, `DB_NAME` | Conexión MySQL del panel `/admin` |
-| `ADMIN_USER`, `ADMIN_PASS` | Acceso al panel (por defecto `admin` / `1234`: cámbialo) |
+| `ADMIN_USER`, `ADMIN_PASS` | Acceso al panel y a la API (por defecto `admin` / `1234`: cámbialo; con `1234` la API no funciona) |
 | `SITE_URL` | Opcional. Dirección pública para enlaces absolutos (por defecto `https://redparatodos.sga-itec.com`) |
 
 Las credenciales **no** se suben al repositorio (es público). Para tenerlas a mano en local, copia
@@ -48,6 +48,11 @@ Las credenciales **no** se suben al repositorio (es público). Para tenerlas a m
   (imágenes en el cuerpo, citas, listas con viñetas) se estilan en `blog.css`.
 - Las imágenes subidas se guardan en MySQL (tabla `medios`) y se sirven en `/media/{id}-{nombre}`:
   así no se pierden al redesplegar el contenedor.
+
+## API para crear artículos
+- `POST /api/articulos` con un JSON crea un artículo **como borrador** (no edita ni borra). Pensada para
+  subir artículos escritos con una IA. Usa el mismo usuario y contraseña del panel.
+- Formato completo y ejemplos: [`docs/api.md`](docs/api.md).
 
 ## Blog dinámico
 - `/blog` (`blog/index.php`): artículos publicados, del más reciente al más antiguo, 10 por página,
