@@ -6,5 +6,4 @@ gen-legal.js
 README.md
 admin/includes/config.local.php
 sql/
-docs/
 .api.local

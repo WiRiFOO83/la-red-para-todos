@@ -2,7 +2,7 @@
 /*
  * API para crear artículos nuevos desde fuera del panel (por ejemplo, desde una IA).
  *
- *   POST /api/articulos   cuerpo JSON (ver docs/api.md)
+ *   POST /api/articulos   cuerpo JSON (ver la sección «API para crear artículos» del README.md)
  *
  * - Solo crea artículos: no edita ni borra.
  * - Todo entra como BORRADOR: se revisa y se publica desde el panel.
@@ -35,7 +35,7 @@ set_exception_handler(static function (Throwable $e): void {
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Allow: POST');
-    api_responder(['ok' => false, 'error' => 'Usa POST con un JSON para crear un artículo. Formato: docs/api.md del repositorio.'], 405);
+    api_responder(['ok' => false, 'error' => 'Usa POST con un JSON para crear un artículo. Formato: sección «API para crear artículos» del README del repositorio.'], 405);
 }
 
 // Con la contraseña por defecto del repositorio (público) la API no se abre
